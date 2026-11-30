@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://github.com/holgerleichsenring/specification-first-agentic-development/context.schema.json",
+  "$id": "https://github.com/codeably-ai/spec-first/context.schema.json",
   "title": "Context",
   "description": "A per-stack context.yaml. The top level is open: a project keeps whatever keys it needs. Only the keys the plugin's skills read are declared.",
   "type": "object",

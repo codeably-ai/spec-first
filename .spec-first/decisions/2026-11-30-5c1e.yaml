@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-11-30-5c1e
+
+decisions:
+  - category: Scope
+    chose: "Keep the marketplace name specification-first-agentic-development and the plugin name spec-first"
+    over: "Renaming the marketplace after the repository"
+    reason: "decider: claude — installed plugins are keyed by plugin@marketplace; a rename would orphan every installation, while the source URL can move freely (GitHub redirects the old one)."
+  - category: Implementation
+    chose: "Patch release 2.9.2"
+    over: "Riding the next feature release"
+    reason: "decider: operator (2026-11-30) asked for the plugin to be released with the rename; the marketplace source URL is what new installs clone."

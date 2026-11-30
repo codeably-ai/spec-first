@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-11-30-5c1e
+goal: "Every repository link names codeably-ai/spec-first and codeably-ai/codeably, the workflow's example directory is .codeably/, and the product is called codeably; release 2.9.2."
+
+applies_to: "default"
+
+requires: ["2026-11-26-370d"]
+
+facts:
+  - claim: "The plugin and marketplace manifests, the README, the schema ids and the website name holgerleichsenring/specification-first-agentic-development; the repository moved to codeably-ai/spec-first (GitHub redirects the old path)."
+    evidence: ".claude-plugin/plugin.json:10; .claude-plugin/marketplace.json:16; templates/spec.schema.json:3"
+  - claim: "The workflow skill's one live mention of .agentsmith/ is an example of a project directory; the product it names now keeps .codeably/ (codeably series 2026-11-30-de1e)."
+    evidence: "skills/spec-first-workflow/SKILL.md:52"
+  - claim: "Agent Smith was renamed to codeably; its repository is codeably-ai/codeably and its site codeably.ai."
+    evidence: "observed: 2026-11-30, operator (repository transfer and rename)"
+
+scope:
+  in: "Repository URLs in manifests, README, schema ids and website; the example line; the product name where README and website introduce it; version 2.9.2"
+  out: "The marketplace name and the plugin name (installed identifiers); examples/agent-smith (a historical example); the field report and dated prose that tells history; evidence_roots (a local directory name)"
+
+steps:
+  - id: links
+    action: "holgerleichsenring/specification-first-agentic-development -> codeably-ai/spec-first, holgerleichsenring/agent-smith -> codeably-ai/codeably, agent-smith.org -> codeably.ai"
+  - id: name
+    action: "spec-first-workflow example names .codeably/; README and website sections introducing the product say codeably"
+  - id: versions
+    action: "2.9.2 in plugin.json, marketplace.json, the template, bootstrap, README badge, this repo's meta; update-project current version and a 2.9.1 row"
+
+upgrade_impact: "none: a patch release; a 2.9.1 project needs no migration"
+
+tests:
+  - "every verify stage passes"
+
+done:
+  - "git grep 'holgerleichsenring/' outside .spec-first and CHANGELOG hits nothing"
+  - "every version field says 2.9.2"

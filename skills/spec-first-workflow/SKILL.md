@@ -37,7 +37,7 @@ Discuss → Write Spec → worktree + commit → review-spec → active/ → bui
 
 Single-stack projects have one context: `contexts/default/`. Monorepos add siblings — `contexts/server/`, `contexts/client/`, `contexts/docs/` — each with its own `workdir:` pointing at that stack's sub-tree of the repo.
 
-`series/{base}.yaml` is written by a tool (agent-smith, for one) that cuts a series `{base}a`, `{base}b`, … from a ticket or a conversation: it names the source and lists the series' spec ids in order. The specs themselves stay in `specs/`. A series written by hand needs no manifest — its shared base already shows the kinship.
+`series/{base}.yaml` is written by a tool (codeably, for one) that cuts a series `{base}a`, `{base}b`, … from a ticket or a conversation: it names the source and lists the series' spec ids in order. The specs themselves stay in `specs/`. A series written by hand needs no manifest — its shared base already shows the kinship.
 
 ## Context Read Order
 
@@ -49,7 +49,7 @@ Before starting any work, read these files in order:
 4. Relevant `.yourproject/decisions/<spec-id>-*.yaml` files — past decisions for the active spec and its `requires:` chain. Glob broader if you need historical context.
 5. `.yourproject/memory/MEMORY.md` — the experiential-memory index, one line per recorded fact. Recall detail from `memory/<name>.md` on demand when an index line touches your task.
 
-Replace `.yourproject/` with the actual project directory name (e.g., `.agentsmith/`, `.myapp/`).
+Replace `.yourproject/` with the actual project directory name (e.g., `.codeably/`, `.myapp/`).
 
 **Decisions vs memory — the boundary:** a decision records a CHOICE made at a point in time (chose/over/reason — it lives in `decisions/`, written via `/spec-first:log-decision`); a memory records a transferable FACT or RULE that future work consults (it lives in `memory/`: `feedback` = ratified operator preference, `project` = goal/constraint/state not derivable from code or git, `reference` = external pointer). `log-decision` never writes `memory/`, and memory writes never land in `decisions/` — distil a decision's durable lesson into a memory entry when one exists, never copy the decision itself.
 

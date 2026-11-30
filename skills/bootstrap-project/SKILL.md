@@ -30,7 +30,7 @@ Plus an `AGENTS.md` at the project root, which every coding agent reads, and a s
 **Why this layout:**
 - `contexts/<name>/` per stack. Single-stack projects use `contexts/default/`. Monorepos add siblings (`contexts/server/`, `contexts/client/`, `contexts/docs/`) — each with its own `context.yaml` (with `workdir:` pointing at the sub-tree) and its own `coding-principles.md`.
 - `decisions/` only. One YAML file per decision; filename `<spec-id>-<slug>.yaml` or `<run-id>-<slug>.yaml`. No flat `decisions.md` append-log.
-- `memory/` holds typed Markdown facts (one file per memory, `MEMORY.md` as index) — the experiential-memory store agent-smith runs and IDE sessions share.
+- `memory/` holds typed Markdown facts (one file per memory, `MEMORY.md` as index) — the experiential-memory store codeably runs and IDE sessions share.
 
 ## Steps
 
@@ -84,7 +84,7 @@ meta:
   purpose: "{one-line description}"
   workdir: "."                        # relative path; "." = repo root, "src/Server" = monorepo sub
 methodology:
-  version: "2.9.1"
+  version: "2.9.2"
 stack: {...}
 arch: {...}
 quality: {...}

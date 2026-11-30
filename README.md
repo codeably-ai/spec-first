@@ -8,11 +8,11 @@
 ### Your coding agent writes the code. This makes it write down why, too.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Plugin version](https://img.shields.io/badge/plugin-2.9.1-blue.svg)
+![Plugin version](https://img.shields.io/badge/plugin-2.9.2-blue.svg)
 ![Works with](https://img.shields.io/badge/works_with-Claude_Code_·_any_agent-6f42c1.svg)
-[![Built with it](https://img.shields.io/badge/built_with_it-1%2C300%2B_specs-2c7a45.svg)](#built-with-it-agent-smith)
+[![Built with it](https://img.shields.io/badge/built_with_it-1%2C300%2B_specs-2c7a45.svg)](#built-with-it-codeably)
 
-[**Install**](#install) · [**Use it**](#use-it) · [**Why**](#why) · [**How it works**](#how-it-works) · [**Agent Smith**](#built-with-it-agent-smith) · [**FAQ**](#questions) · [**Website**](https://spec-first.dev)
+[**Install**](#install) · [**Use it**](#use-it) · [**Why**](#why) · [**How it works**](#how-it-works) · [**codeably**](#built-with-it-codeably) · [**FAQ**](#questions) · [**Website**](https://spec-first.dev)
 
 </div>
 
@@ -26,7 +26,7 @@
 | [Without Claude Code](#without-claude-code) | [The reasoning](#the-reasoning-it-comes-along-for-free) | [Memory](#memory) |
 |  | [The gate](#the-gate-nothing-lands-past-a-red-stage) | [Templates](#templates) |
 |  | [A whole series](#a-whole-series-side-by-side) | [Questions](#questions) |
-|  | [Agent Smith](#built-with-it-agent-smith) | [Further reading](#further-reading) |
+|  | [codeably](#built-with-it-codeably) | [Further reading](#further-reading) |
 
 ## What it is
 
@@ -41,21 +41,21 @@ spec-first is a way of working with AI coding agents, and a Claude Code plugin t
 In Claude Code:
 
 ```bash
-/plugin marketplace add holgerleichsenring/specification-first-agentic-development
+/plugin marketplace add codeably-ai/spec-first
 /plugin install spec-first@specification-first-agentic-development
 ```
 
 Or from a local clone:
 
 ```bash
-git clone https://github.com/holgerleichsenring/specification-first-agentic-development.git
-claude --plugin-dir /path/to/specification-first-agentic-development
+git clone https://github.com/codeably-ai/spec-first.git
+claude --plugin-dir /path/to/spec-first
 ```
 
 In VS Code with GitHub Copilot, which reads the same plugin format (agent plugins are in preview there):
 
 1. Open the Command Palette with `Ctrl+Shift+P` (`Cmd+Shift+P` on macOS) and run **Chat: Install Plugin from Source**.
-2. Enter `https://github.com/holgerleichsenring/specification-first-agentic-development`.
+2. Enter `https://github.com/codeably-ai/spec-first`.
 
 The skills load there as they do in Claude Code. VS Code's hook support is in preview as well, so to be sure every spec commit is gated, also install the git hook from [Without Claude Code](#without-claude-code), step 4.
 
@@ -187,19 +187,19 @@ deliver-series 2026-10-27-5c1e          5 specs · 3 groups
 
 Specs that share no file are built at the same time; specs that depend on each other share a group.
 
-## Built with it: Agent Smith
+## Built with it: codeably
 
-<a href="https://github.com/holgerleichsenring/agent-smith"><img src="docs/assets/agent-smith.svg" alt="Agent Smith, entirely built spec-first: more than 1,300 specs done, 1,190+ decision files, 650+ specs through the gate." width="100%"></a>
+<a href="https://github.com/codeably-ai/codeably"><img src="docs/assets/agent-smith.svg" alt="codeably, entirely built spec-first: more than 1,300 specs done, 1,190+ decision files, 650+ specs through the gate." width="100%"></a>
 
-[Agent Smith](https://github.com/holgerleichsenring/agent-smith) is an open source agentic software factory: you drop a ticket into your tracker, and a verified pull request comes back with its reasoning and its cost. It is entirely built with this method, and the method grew out of building it. Everything in this plugin ran there first; the plugin's commit gate is ported from Agent Smith's own.
+[codeably](https://github.com/codeably-ai/codeably) is an open source agentic software factory: you drop a ticket into your tracker, and a verified pull request comes back with its reasoning and its cost. It is entirely built with this method, and the method grew out of building it. Everything in this plugin ran there first; the plugin's commit gate is ported from codeably's own.
 
 | Specs done | Decisions logged | Lines of C# | Tests | Stopped by the gate |
 |---|---|---|---|---|
 | 1,332 | 6,806 | 743,663 | 10,944 | 1 in 6 |
 
-Counted in the Agent Smith repository on 28 October 2026. None of the code was written by hand. The [field report](https://spec-first.dev/field-report) tells what went wrong along the way and what changed because of it.
+Counted in the codeably repository (then named Agent Smith) on 28 October 2026. None of the code was written by hand. The [field report](https://spec-first.dev/field-report) tells what went wrong along the way and what changed because of it.
 
-If you'd rather not drive the loop yourself, [Agent Smith runs it for you](https://agent-smith.org): ticket in, spec derived and reviewed, built in sandboxes, verified criterion by criterion, pull request out. [`examples/agent-smith/`](examples/agent-smith/) has real artifacts from that repository: a context, specs and decision files.
+If you'd rather not drive the loop yourself, [codeably runs it for you](https://codeably.ai): ticket in, spec derived and reviewed, built in sandboxes, verified criterion by criterion, pull request out. [`examples/agent-smith/`](examples/agent-smith/) has real artifacts from that repository: a context, specs and decision files.
 
 ---
 
@@ -210,7 +210,7 @@ The method doesn't need the plugin. Codex, Cursor, Copilot and a plain terminal 
 ```text
 Set up specification-first agentic development in this repository,
 following the templates at
-https://github.com/holgerleichsenring/specification-first-agentic-development/tree/main/templates
+https://github.com/codeably-ai/spec-first/tree/main/templates
 
 1. Create .{project}/contexts/default/context.yaml, done.md and coding-principles.md.
    Fill them from the code as it is: stack, architecture, limits, conventions,
