@@ -1,12 +1,12 @@
 {
   "name": "spec-first",
-  "version": "2.9.1",
+  "version": "2.9.2",
   "description": "Spec-first agentic development (specification-driven agentic development): specs reviewed against your code, built in worktrees, gated commits, decisions on record.",
   "author": {
     "name": "Holger Leichsenring",
     "url": "https://codingsoul.org"
   },
   "homepage": "https://spec-first.dev",
-  "repository": "https://github.com/holgerleichsenring/specification-first-agentic-development",
+  "repository": "https://github.com/codeably-ai/spec-first",
   "skills": "./skills/"
 }

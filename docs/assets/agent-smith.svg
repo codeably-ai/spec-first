@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 340" role="img" aria-labelledby="t d">
-  <title id="t">Built this way: Agent Smith</title>
-  <desc id="d">Agent Smith, an open source agentic software factory, is entirely built with spec-first: more than 1,300 specs done, more than 1,190 decision files, more than 650 specs through the gate. Counted in the Agent Smith repository in October 2026.</desc>
+  <title id="t">Built this way: codeably</title>
+  <desc id="d">codeably, an open source agentic software factory, is entirely built with spec-first: more than 1,300 specs done, more than 1,190 decision files, more than 650 specs through the gate. Counted in the Agent Smith repository in October 2026.</desc>
 
   <defs>
     <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
@@ -19,11 +19,11 @@
   <rect width="1360" height="340" rx="24" fill="url(#navy)"/>
 
   <text x="64" y="76" class="sec">BUILT THIS WAY</text>
-  <text x="64" y="128" font-size="40" font-weight="700" fill="#fff">Agent Smith</text>
+  <text x="64" y="128" font-size="40" font-weight="700" fill="#fff">codeably</text>
   <text x="64" y="166" font-size="17" fill="#c9d3e6">The open source agentic software factory.</text>
   <text x="64" y="192" font-size="17" fill="#c9d3e6">Entirely built with this method,</text>
   <text x="64" y="218" font-size="17" fill="#c9d3e6">which grew out of building it.</text>
-  <text x="64" y="290" font-size="14" fill="#8fa0bf">Counted in the Agent Smith repository, October 2026.</text>
+  <text x="64" y="290" font-size="14" fill="#8fa0bf">Counted in the codeably repository (then named Agent Smith), October 2026.</text>
 
   <g>
     <rect x="560" y="96" width="236" height="148" rx="16" fill="#ffffff" fill-opacity="0.07"/>

@@ -10,7 +10,7 @@ memories as [[other-slug]]; a cited slug must have its committed definition
 in this directory.
 
 <!--
-Entry convention (shared across agent-smith runs and IDE sessions):
+Entry convention (shared across codeably runs and IDE sessions):
 
 - Filename = `<name>.md`; `name` is a kebab-case slug and matches the
   filename. `description` is exactly one line — it becomes this memory's

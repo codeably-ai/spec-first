@@ -4,6 +4,7 @@ One line per finished spec, newest first: `- {id}: {what shipped, in what area} 
 Search it for the area you touch; never read it front to back. Merged with merge=union (.gitattributes):
 add or replace your own line, never reorder the others.
 
+- 2026-11-30-5c1e: Repository links name codeably-ai/spec-first and codeably-ai/codeably, the workflow example names .codeably/, README and website say codeably; release 2.9.2 -> .spec-first/specs/done/2026-11-30-5c1e-repo-links-codeably.yaml
 - 2026-11-26-370d: Done index migration follows symlinks, migrates list-form state.done, reports skipped ids; workflow and deliver-spec say done.md; release 2.9.1 -> .spec-first/specs/done/2026-11-26-370d-done-index-migration-fixes.yaml
 - 2026-11-26-462ab: Done index in contexts/<name>/done.md, done.md and MEMORY.md merge=union; update-project 3l migrates it with migrate-done-index.py; release 2.9.0 -> .spec-first/specs/done/2026-11-26-462ab-done-index-union-merge.yaml
 - 2026-10-28-55d7: README contents table under the header: get started, understand it, look it up, every section linked -> .spec-first/specs/done/2026-10-28-55d7-readme-contents.yaml
