@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 permalink: /field-report/
 title: "1,300 specs and no hand-written code: what held up · spec-first"
-description: "A field report from building Agent Smith with spec-first agentic development: 1,332 specs, 10,944 tests, the gate that stopped one spec in six, and the mistakes that cost the most."
+description: "A field report from building codeably (then named Agent Smith) with spec-first agentic development: 1,332 specs, 10,944 tests, the gate that stopped one spec in six, and the mistakes that cost the most."
 ---
 <main>
   <section>
@@ -11,7 +11,7 @@ description: "A field report from building Agent Smith with spec-first agentic d
         <div class="no" aria-hidden="true"><i>§</i>R</div>
         <div>
           <h2>1,300 specs and no hand-written code: what held up</h2>
-          <p>When I started Agent Smith in February 2026 I set myself one rule: I don't write the code. Eight months later the rule still holds. These are the numbers, and the mistakes that cost the most.</p>
+          <p>When I started codeably (then named Agent Smith) in February 2026 I set myself one rule: I don't write the code. Eight months later the rule still holds. These are the numbers, and the mistakes that cost the most.</p>
           <p class="byline">Holger Leichsenring · October 2026 · figures counted from the repository on 28 October 2026</p>
         </div>
       </div>
@@ -26,8 +26,8 @@ description: "A field report from building Agent Smith with spec-first agentic d
         </div>
 
         <h3>The setup</h3>
-        <p>Agent Smith takes a ticket from Azure DevOps, Jira, GitHub or GitLab, turns it into a spec, builds it in sandboxes and opens a pull request. I build it with Claude Code and the method this site describes. Every change starts as a YAML spec in the repository: a goal, the facts it rests on with file and line, steps, and a definition of done. A script checks every cited file and line, then a fresh agent reviews the spec against the code and answers BUILD, BUILD WITH CUTS or REFUSE. Each spec gets its own git worktree, so several run overnight. A commit hook runs the full suite on every spec commit and blocks it when anything is red.</p>
-        <p>The same method runs inside the product. Agent Smith writes and reviews specs for other people's tickets the way I write them for mine.</p>
+        <p>codeably takes a ticket from Azure DevOps, Jira, GitHub or GitLab, turns it into a spec, builds it in sandboxes and opens a pull request. I build it with Claude Code and the method this site describes. Every change starts as a YAML spec in the repository: a goal, the facts it rests on with file and line, steps, and a definition of done. A script checks every cited file and line, then a fresh agent reviews the spec against the code and answers BUILD, BUILD WITH CUTS or REFUSE. Each spec gets its own git worktree, so several run overnight. A commit hook runs the full suite on every spec commit and blocks it when anything is red.</p>
+        <p>The same method runs inside the product. codeably writes and reviews specs for other people's tickets the way I write them for mine.</p>
 
         <h3>My job changed</h3>
         <p>Last year about 80% of my working time went into writing code. This year it's 5 to 10%. The rest goes into deciding what to build, how it should be structured, and what proves that it works. I don't read most of the code. I read specs, review verdicts and the gate's ledger.</p>
@@ -67,7 +67,7 @@ description: "A field report from building Agent Smith with spec-first agentic d
           <div class="k">Memories that became rules</div>
           <p>Facts the agent learned were treated as rules. One wrong memory and every later run followed it.</p>
           <div class="k fix">What changed</div>
-          <p>A memory is a hint. In Agent Smith its standing comes from the runs that relied on it: a run that succeeds confirms it, a contradiction disputes it, and the evidence fades over time. Nobody ratifies a memory by hand.</p>
+          <p>A memory is a hint. In codeably its standing comes from the runs that relied on it: a run that succeeds confirms it, a contradiction disputes it, and the evidence fades over time. Nobody ratifies a memory by hand.</p>
         </div>
 
         <div class="lesson">

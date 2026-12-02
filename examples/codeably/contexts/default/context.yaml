@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=../../context.schema.json
 #
+# An extract from codeably's early history, when it was named Agent Smith and used .agentsmith/.
 # This is an extract from the Agent Smith project — a real .NET 8 AI orchestration
 # framework built entirely with specification-first agentic development across 70+ specs.
 #

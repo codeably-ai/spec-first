@@ -94,7 +94,7 @@ Spec-first fixes all three by making the record part of the work. The agent read
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/over-time-dark.svg">
-  <img src="docs/assets/over-time-light.svg" alt="What builds up over time. Every spec adds a done spec, a decision file and sometimes a memory. specs/done answers why something is the way it is, decisions/ replaces the wiki, memory/ means you say things once, context.yaml lets you restart and continue, the gate ledger proves nothing landed red. Agent Smith after eight months: 1,332 specs done, 6,806 decisions logged." width="100%">
+  <img src="docs/assets/over-time-light.svg" alt="What builds up over time. Every spec adds a done spec, a decision file and sometimes a memory. specs/done answers why something is the way it is, decisions/ replaces the wiki, memory/ means you say things once, context.yaml lets you restart and continue, the gate ledger proves nothing landed red. codeably after eight months: 1,332 specs done, 6,806 decisions logged." width="100%">
 </picture>
 
 ### What changes when agents work from specs
@@ -189,7 +189,7 @@ Specs that share no file are built at the same time; specs that depend on each o
 
 ## Built with it: codeably
 
-<a href="https://github.com/codeably-ai/codeably"><img src="docs/assets/agent-smith.svg" alt="codeably, entirely built spec-first: more than 1,300 specs done, 1,190+ decision files, 650+ specs through the gate." width="100%"></a>
+<a href="https://github.com/codeably-ai/codeably"><img src="docs/assets/codeably.svg" alt="codeably, entirely built spec-first: more than 1,300 specs done, 1,190+ decision files, 650+ specs through the gate." width="100%"></a>
 
 [codeably](https://github.com/codeably-ai/codeably) is an open source agentic software factory: you drop a ticket into your tracker, and a verified pull request comes back with its reasoning and its cost. It is entirely built with this method, and the method grew out of building it. Everything in this plugin ran there first; the plugin's commit gate is ported from codeably's own.
 
@@ -199,7 +199,7 @@ Specs that share no file are built at the same time; specs that depend on each o
 
 Counted in the codeably repository (then named Agent Smith) on 28 October 2026. None of the code was written by hand. The [field report](https://spec-first.dev/field-report) tells what went wrong along the way and what changed because of it.
 
-If you'd rather not drive the loop yourself, [codeably runs it for you](https://codeably.ai): ticket in, spec derived and reviewed, built in sandboxes, verified criterion by criterion, pull request out. [`examples/agent-smith/`](examples/agent-smith/) has real artifacts from that repository: a context, specs and decision files.
+If you'd rather not drive the loop yourself, [codeably runs it for you](https://codeably.ai): ticket in, spec derived and reviewed, built in sandboxes, verified criterion by criterion, pull request out. [`examples/codeably/`](examples/codeably/) has real artifacts from that repository: a context, specs and decision files.
 
 ---
 
@@ -365,7 +365,7 @@ A done spec is never updated and isn't read by default. It's a change record, li
 <details>
 <summary><b>Why YAML and not Markdown?</b></summary>
 
-The values are still plain English. The schema keeps them short and lets a script check every cited file and line. When Agent Smith moved 93 specs from Markdown to YAML, they shrank to a fifth of their size.
+The values are still plain English. The schema keeps them short and lets a script check every cited file and line. When codeably (then named Agent Smith) moved 93 specs from Markdown to YAML, they shrank to a fifth of their size.
 </details>
 
 <details>

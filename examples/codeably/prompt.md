@@ -1,3 +1,5 @@
+<!-- An extract from codeably's early history, when it was named Agent Smith and kept its files in .agentsmith/. -->
+
 # Agent Smith — Claude Code Instructions
 
 ## Context Files (read in this order)

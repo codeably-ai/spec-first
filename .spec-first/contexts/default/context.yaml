@@ -22,7 +22,7 @@ arch:
     - skills          # one SKILL.md per user intent, scripts beside the skill that runs them
     - hooks           # PreToolUse commit gate and its message resolver
     - templates       # the files a project copies: contexts, spec, decision, memory, prompt, schemas
-    - examples        # real artifacts from Agent Smith
+    - examples        # real artifacts from codeably (then named Agent Smith)
 
 quality:
   lang: english-only

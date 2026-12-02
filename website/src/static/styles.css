@@ -159,7 +159,7 @@ pre.yaml .c { color: var(--mute); }
 .ledger .ok { color: #7fd19a; }
 .ledger .st { color: #f19a90; }
 
-/* agent smith band */
+/* codeably band */
 .band { background: var(--night); color: var(--night-fg); padding-block: 84px; }
 .band .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
 .band .label { color: #8fd3a6; }
