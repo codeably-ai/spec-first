@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that every fact of a spec cites evidence that resolves.
 
-Each `facts[].evidence` is read with the evidence grammar (shared with agent-smith's
+Each `facts[].evidence` is read with the evidence grammar (shared with codeably's
 EvidenceReferences; the parse cases in ../evidence-cases.yaml are the contract) and resolved
 against the repository: every cited path a file, every cited line inside it, every
 `observed:` segment dated.

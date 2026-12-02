@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-02-c6ab
+
+decisions:
+  - category: Scope
+    chose: "Add the codeably-skills parse case and keep agent-smith-skills"
+    over: "Replacing the old case"
+    reason: "decider: operator (2026-12-02) — the cases file is shared with the codeably repository and old specs cite agent-smith-skills; cases are only added."
+  - category: Scope
+    chose: "Keep the evidence_roots key agent-smith"
+    over: "Renaming it to codeably"
+    reason: "decider: claude — done specs cite agent-smith:… (2026-10-27-8d39b, 2026-10-28-c3b9); a rename would break their evidence, and history stays history."
+  - category: Implementation
+    chose: "No plugin release"
+    over: "Patch release 2.9.3"
+    reason: "decider: claude — the change is docs, website, an example directory nothing references, comments and a self-test case; no installed skill, hook or template behaves differently."
+  - category: Implementation
+    chose: "The field report names the former name once in its description and once in its first sentence"
+    over: "Rewriting every mention as 'codeably (then named Agent Smith)'"
+    reason: "decider: operator (2026-12-02) — a dated first-person report keeps its facts and dates; one introduction makes the history readable, the rest says codeably."

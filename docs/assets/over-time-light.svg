@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="t d">
   <title id="t">What builds up when you always work this way</title>
-  <desc id="d">Each spec adds a done spec, a decision file and sometimes a memory. After months the repository holds why every change was made, what was chosen over what, what you told the agent once, where the work stands and proof that nothing landed red. Agent Smith after eight months: 1,332 specs and 6,806 logged decisions.</desc>
+  <desc id="d">Each spec adds a done spec, a decision file and sometimes a memory. After months the repository holds why every change was made, what was chosen over what, what you told the agent once, where the work stands and proof that nothing landed red. codeably after eight months: 1,332 specs and 6,806 logged decisions.</desc>
   <style>
     text { font-family: -apple-system, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -85,5 +85,5 @@
 <text x="516" y="378" class="mono" font-size="14" font-weight="600" fill="#1f2328" text-anchor="start"><tspan x="516" dy="0">gate ledger</tspan></text>
 <text x="516" y="397" font-size="13.5" font-weight="400" fill="#424a53" text-anchor="start"><tspan x="516" dy="0">one line per gated spec commit</tspan></text>
 <text x="870" y="387" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start"><tspan x="870" dy="0">A spec commit without a line never met the gate.</tspan></text>
-<text x="500" y="448" font-size="13" font-weight="400" fill="#59636e" text-anchor="start"><tspan x="500" dy="0">Agent Smith after eight months: 1,332 specs done, 6,806 decisions logged.</tspan></text>
+<text x="500" y="448" font-size="13" font-weight="400" fill="#59636e" text-anchor="start"><tspan x="500" dy="0">codeably after eight months: 1,332 specs done, 6,806 decisions logged.</tspan></text>
 </svg>

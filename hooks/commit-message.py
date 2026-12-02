@@ -3,7 +3,7 @@
 
 spec-gate.py looks for the spec marker in that message instead of in the raw
 command line, so `--amend --no-edit`, `-F <file>` and `-C <rev>` are gated like
-an explicit `-m`. Ported from agent-smith's commit gate.
+an explicit `-m`. Ported from codeably's commit gate.
 
 Used as a module by spec-gate.py, or as a filter: the command arrives on stdin,
 the working directory as argv[1]. Exit 0 prints the message on stdout; exit 3

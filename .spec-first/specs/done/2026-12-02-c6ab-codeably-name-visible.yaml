@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-02-c6ab
+goal: "The visible name is codeably: README graphics, the field report, the FAQ, the example directory, the evidence cases and the website internals; Agent Smith appears only as the former name."
+
+applies_to: "default"
+
+requires: ["2026-11-30-5c1e"]
+
+facts:
+  - claim: "Both over-time graphics say 'Agent Smith after eight months' in their desc and in a tspan; the shorter 'codeably' fits the same line."
+    evidence: "docs/assets/over-time-light.svg:3, :88; docs/assets/over-time-dark.svg:3, :88"
+  - claim: "The built-with graphic was agent-smith.svg (now codeably.svg); its desc names the Agent Smith repository and README.md embeds it by that file name."
+    evidence: "docs/assets/codeably.svg:3; README.md:192"
+  - claim: "The field report introduces the product as Agent Smith in its meta description and in four sentences."
+    evidence: "website/src/field-report.njk:5, :14, :29, :30, :70"
+  - claim: "The site data key agentSmithUrl is used by base.njk, index.njk and llms.txt.njk."
+    evidence: "website/src/_data/site.json:11; website/src/_includes/layouts/base.njk:121; website/src/index.njk:399; website/src/llms.txt.njk:18"
+  - claim: "check-evidence.py hard-codes no qualifier: any lowercase name before ':' and a path is one, resolved through evidence_roots; the cases file carries one qualified case, agent-smith-skills."
+    evidence: "skills/review-spec/scripts/check-evidence.py:35, :161-167; skills/review-spec/evidence-cases.yaml:62-64"
+  - claim: "Done specs cite the evidence_roots qualifier agent-smith, so the key stays."
+    evidence: ".spec-first/contexts/default/context.yaml:43-44; .spec-first/specs/done/2026-10-28-c3b9-website-field-report.yaml:15"
+  - claim: "README.md links examples/agent-smith/ once; no skill, template or test names that path."
+    evidence: "README.md:202; observed: git grep 'examples/agent-smith' outside .spec-first/specs/done, 2026-12-02"
+
+scope:
+  in: "SVG text and desc, the built-with graphic's file name, field report, README and FAQ sentence, examples/agent-smith -> examples/codeably with a history header, a codeably-skills parse case, comments naming agent-smith, site key agentSmithUrl -> codeablyUrl"
+  out: "Done specs, decisions, done.md history and the extract's own content (history stays history); the evidence_roots key agent-smith and its path (done specs cite it); a plugin release (no skill behaviour changes)"
+
+steps:
+  - id: graphics
+    action: "over-time SVGs and the README alt text say codeably; agent-smith.svg -> codeably.svg with its desc naming the codeably repository (then named Agent Smith); README embeds codeably.svg"
+  - id: prose
+    action: "Field report names codeably (then named Agent Smith) once in the description and once in the body, codeably after that; README and FAQ sentence say codeably (then named Agent Smith)"
+  - id: example
+    action: "git mv examples/agent-smith examples/codeably; README links examples/codeably/; one header line in prompt.md and context.yaml naming the early history and .agentsmith/; arch layer comment says codeably"
+  - id: evidence
+    action: "Add the codeably-skills parse case beside agent-smith-skills, never changing an existing case; comments in the cases file and check-evidence.py name codeably"
+  - id: internals
+    action: "site.json agentSmithUrl -> codeablyUrl in every template; CSS band comment; commit-message.py port comment"
+
+upgrade_impact: "none: no released skill, hook or template behaviour changes"
+
+tests:
+  - "every verify stage passes, check-evidence.py --self-test included"
+  - "the website builds"
+
+done:
+  - "git grep -i 'agent smith' outside .spec-first history and examples/codeably finds only the 'then named Agent Smith' phrasing"
+  - "the codeably-skills case parses in the self-test"

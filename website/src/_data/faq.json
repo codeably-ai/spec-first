@@ -33,7 +33,7 @@
   },
   {
     "q": "Why YAML and not Markdown?",
-    "a": "The values are still plain English. The schema keeps them short and lets a script check every cited file and line. When Agent Smith moved 93 specs from Markdown to YAML, they shrank to a fifth of their size."
+    "a": "The values are still plain English. The schema keeps them short and lets a script check every cited file and line. When codeably (then named Agent Smith) moved 93 specs from Markdown to YAML, they shrank to a fifth of their size."
   },
   {
     "q": "How is a spec different from an agent's plan?",
