@@ -12,7 +12,7 @@ facts:
   - claim: "The cards sit under the label 'Three problems, three files'; each has a problem title, a problem sentence and an answer line."
     evidence: "website/src/index.njk:23-27"
   - claim: "Card titles are coloured --warn and the answer line carries a rule above it, separating it from the problem sentence."
-    evidence: "website/src/static/styles.css:500-502"
+    evidence: "website/src/static/styles.css:492, :500-502"
   - claim: "The four commands below the cards name the review and the commit that lands only when green."
     evidence: "website/src/index.njk:31-37"
   - claim: "observed: the operator found the hero all negative and the lede too much, and chose a three-point line, 2026-12-25"
@@ -30,9 +30,9 @@ decisions:
 
 steps:
   - id: copy
-    action: "index.njk :11 lede 'spec-first makes sure it remembers, builds what you agreed, and keeps the why.'; :23 label 'Three files, three things you keep'; cards 'It picks up where it left off', 'It builds what you agreed', 'You still know why, months later', each only its answer line, the first ending 'A new session reads them and carries on.'"
+    action: "index.njk :11 lede 'spec-first gives it a memory, holds it to what you agreed, and writes down why.'; :23 label 'Three files, three answers'; cards 'It picks up where it left off', 'It builds what you agreed', 'You still know why, months later', each only its answer line, which keeps class answer, the first ending 'A new session reads them and carries on.'"
   - id: style
-    action: "styles.css :500 title colour --ok; :502 drop border-top and padding-top"
+    action: "styles.css :500 title colour --ok; :502 drop border-top and padding-top; :492 comment names the three answers"
 
 upgrade_impact: "nothing"
 
@@ -44,3 +44,4 @@ tests:
 done:
   - "index.njk has the short lede, the new label and three card titles, no card problem sentence, and 'You decide, once' appears nowhere under website/src"
   - "styles.css colours card titles --ok and draws no rule above the answer line"
+  - "card 1's answer line ends 'A new session reads them and carries on.'"
