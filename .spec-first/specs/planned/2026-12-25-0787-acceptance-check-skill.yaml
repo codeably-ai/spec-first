@@ -7,64 +7,70 @@ applies_to: "default"
 requires: []
 
 facts:
-  - claim: "apply-spec ends with the building agent confirming its own done criteria; nothing independent judges them."
+  - claim: "apply-spec ends with the building agent confirming its own done criteria and fixing any unmet one; nothing independent judges them."
     evidence: "skills/apply-spec/SKILL.md:113-117"
   - claim: "apply-spec step 5 suggests, but does not require, a fresh subagent for spec adherence, and records no per-criterion verdict."
     evidence: "skills/apply-spec/SKILL.md:68-74"
-  - claim: "The PR body lists each done criterion 'with how it was confirmed', taken from the builder's own account."
-    evidence: "skills/deliver-spec/SKILL.md:67-70"
-  - claim: "review-spec already pairs a script with ONE fresh subagent given a verbatim brief; that is the pattern to reuse."
-    evidence: "skills/review-spec/SKILL.md:12-31"
-  - claim: "check-evidence.py's check(evidence, policy) validates one evidence string (paths, line bounds, dated observed: segments, evidence_roots qualifiers) independently of the spec file."
-    evidence: "skills/review-spec/scripts/check-evidence.py:203-212, :253-262"
-  - claim: "templates/runs/ exists and holds only a .gitkeep; no skill writes there."
-    evidence: "observed: ls -la templates/runs and grep 'runs/' over skills/ and templates/prompt.md, 2026-12-25"
-  - claim: "The workflow skill's step list goes from moving the spec to done straight to deliver."
-    evidence: "skills/spec-first-workflow/SKILL.md:85-86"
-  - claim: "The plugin version 2.9.2 is carried in plugin.json, marketplace.json, both context.yaml files, the README badge, bootstrap and update-project."
-    evidence: ".claude-plugin/plugin.json:3; .claude-plugin/marketplace.json:9, :19; README.md:11; skills/bootstrap-project/SKILL.md:87; skills/update-project/SKILL.md:21"
+  - claim: "deliver-spec assumes apply-spec verified the criteria, and its PR body lists each done criterion 'with how it was confirmed'."
+    evidence: "skills/deliver-spec/SKILL.md:9, :62-70"
+  - claim: "review-spec pairs a script with ONE fresh subagent given a verbatim brief and runs in the main thread, the only one holding the Agent tool."
+    evidence: "skills/review-spec/SKILL.md:10-31"
+  - claim: "In a series apply-spec runs in background builder subagents that commit themselves; the series PR body has no Done section."
+    evidence: "skills/deliver-series/SKILL.md:9, :50-55, :110-117"
+  - claim: "check() validates one evidence string; policy_for finds the project only from a spec under specs/, refusing planned/ and active/; the test loads the hyphenated module via importlib."
+    evidence: "skills/review-spec/scripts/check-evidence.py:156-168, :203-212, :216-262; skills/review-spec/scripts/test_check_evidence.py:12-15"
+  - claim: "The workflow for agents other than Claude Code lives in templates/prompt.md and the repo's AGENTS.md; update-project cites steps by number."
+    evidence: "templates/prompt.md:45-58; AGENTS.md:51; skills/update-project/SKILL.md:224, :254"
+  - claim: "The plugin version 2.9.2 is carried in the manifests, the context files, the README badge, bootstrap and update-project's table."
+    evidence: ".claude-plugin/plugin.json:3; .claude-plugin/marketplace.json:9, :19; .spec-first/contexts/default/context.yaml:4, :10; .spec-first/contexts/website/context.yaml:9; templates/contexts/default/context.yaml:11; README.md:11; skills/bootstrap-project/SKILL.md:87; skills/update-project/SKILL.md:21, :39-52"
+  - claim: "The default context's verify stages run the hook, evidence and migrate tests."
+    evidence: ".spec-first/contexts/default/context.yaml:32-38"
 
 assumptions:
-  - claim: "OpenSpec changes, Spec Kit spec.md/tasks.md and superpowers plans each state checkable outcomes (scenarios, acceptance scenarios, success criteria, plan checkboxes) in Markdown."
+  - claim: "OpenSpec states outcomes as '#### Scenario:' in its specs/ deltas, Spec Kit as acceptance scenarios, FR and SC items in spec.md; a superpowers plan carries steps, not outcomes, and names its design spec."
     check: "open one current example of each before writing the foreign-plan section"
 
 scope:
-  in: "skills/accept-spec (SKILL.md, scripts/check-account.py, its tests), apply-spec step 9, deliver-spec's Done section and draft rule, the workflow step list, the account template, README skills table, release 2.10.0"
-  out: "The compare page and website (a website-context spec); deliver-series, which runs apply-spec per spec and inherits the step; any gate change: the account is judged by an agent, the gate still runs verify stages only"
+  in: "skills/accept-spec with an OpenSpec example, apply-spec step 9, deliver-spec, deliver-series, prompt.md and AGENTS.md, the workflow step list, a verify stage, the account template, README skills table, release 2.10.0"
+  out: "The compare page and website (a website-context spec); any gate change: the gate still runs verify stages only"
 
 decisions:
   - key: "A fresh agent judges, not the builder: an agent that built the change reads its own intent into the code"
-  - key: "The script checks the account's shape and that every evidence resolves, by importing check-evidence's check(); one evidence rule, not two"
-  - key: "Foreign plans: the main thread lists their criteria verbatim and the user confirms the list before judging; no per-format parser, the model reads Markdown"
-  - key: "Replaces apply-spec's self-check (step 9) instead of running beside it: one place decides that a spec delivered"
-  - key: "unmet does not block the commit; the PR opens as a draft with a Not delivered section, so the shortfall is visible, not hidden by a retry loop"
+  - key: "Evidence passes check(); met also needs one resolving path, so an observation alone proves nothing a script can check"
+  - key: "Foreign plans: outcomes listed verbatim, user-confirmed; no per-format parser"
+  - key: "Replaces apply-spec's self-check instead of running beside it: one place decides that a spec delivered"
+  - key: "Unmet: one fix and a new judge; still unmet ships as a draft with Not delivered, done.md says partly delivered"
 
 steps:
   - id: account
-    action: "Add templates/runs/acceptance.yaml: plan, criteria_source (done: or confirmed list), criteria[] of criterion, verdict met|unmet|not_applicable, evidence, reason (required unless met)"
+    action: "Add templates/runs/acceptance.yaml: plan, criteria_source (a spec's path, its done: read by the script; foreign: the confirmed list), criteria[] of criterion, verdict met|unmet|not_applicable, evidence, reason (unless met)"
   - id: script
-    action: "Write skills/accept-spec/scripts/check-account.py: every criterion of the source appears once and verbatim, verdict in the set, met cites at least one file:line, every evidence passes check(); exit 0/1/2/3 as check-evidence"
+    action: "Write skills/accept-spec/scripts/check-account.py: load check-evidence via importlib, Policy from context_roots refusing the plan's file (foreign: its directory), the account, decisions/{id}.yaml, planned/, active/; criteria match criteria_source once, verbatim, a foreign item verbatim in a plan file; met has a path checked against the repo or an existing root"
   - id: skill
-    action: "Write skills/accept-spec/SKILL.md: 1 collect criteria (done: or a foreign plan's list, user confirms), 2 spawn ONE fresh agent with the plan, the criteria, the base ref and a verbatim brief, 3 write .{project}/runs/{id}-acceptance.yaml (foreign: acceptance/{name}.yaml), 4 run the script until 0"
+    action: "Write skills/accept-spec/SKILL.md, main thread only: write plan and criteria_source to .{project}/runs/{id}-acceptance.yaml (foreign: acceptance/{name}.yaml); ONE fresh agent gets plan, criteria, merge-base and brief and writes criteria[]; nobody edits a verdict; script until 0, exit 2/3 = did not run, never a pass"
   - id: wire
-    action: "apply-spec step 9 runs accept-spec; deliver-spec Done section is the account, any unmet makes the PR a draft with Not delivered; workflow step list gains the step"
+    action: "apply-spec step 9 runs accept-spec, a subagent hands back; a deliver-series builder stops after each spec uncommitted, the main thread judges it and resumes the builder (SendMessage), which commits code and account and goes on; Done/Not delivered in both PR bodies, --draft on unmet, step 12 never merges one"
+  - id: agents
+    action: "Workflow skill, prompt.md, AGENTS.md: step 11 then runs accept-spec, by hand a fresh session with the brief; no renumbering"
   - id: release
-    action: "Release 2.10.0 in every place the version is carried; README skills table lists accept-spec"
+    action: "Add the check-account verify stage; 2.10.0 in every carrier named above, the website context included; update-project row as additive merge; README lists accept-spec"
 
-upgrade_impact: "nothing: existing specs keep their files; the next apply-spec writes an account, a project that never runs it is unchanged"
+upgrade_impact: "No setting, no migration. A PR may open as a draft and a series is not merged while a criterion stays unmet; each spec commit carries its acceptance file."
 
-proven_live: "unittest proves the script on good and broken accounts; only a live run shows the fresh agent finding an unmet criterion the builder called met, and a foreign plan from OpenSpec judged end to end"
+proven_live: "unittest proves the script on good and broken accounts; only a live run shows a fresh agent catching an unmet criterion the builder called met, and the OpenSpec example judged end to end"
 
 tests:
   - "CheckAccount_AllMetWithResolvingEvidence_ExitsZero"
   - "CheckAccount_MissingOrRenamedCriterion_ExitsOne"
-  - "CheckAccount_MetWithOnlyObservation_ExitsOne"
+  - "CheckAccount_MetCitingPlanAccountOrDecisions_ExitsOne"
+  - "CheckAccount_MetOnObservationOnly_ExitsOne"
+  - "CheckAccount_MetOnUncheckedQualifierOnly_ExitsOne"
   - "CheckAccount_UnmetWithoutReason_ExitsOne"
   - "CheckAccount_EvidencePastEndOfFile_ExitsOne"
 
 done:
   - "accept-spec exists, its description is under 200 characters and names when it triggers"
-  - "check-account.py and its tests run as a verify stage of the default context"
-  - "apply-spec step 9 no longer has the builder confirm its own criteria"
-  - "deliver-spec opens a draft PR with a Not delivered section when any verdict is unmet"
-  - "one OpenSpec change in a scratch repo was judged by accept-spec, recorded with its date in proven_live of the PR"
+  - "check-account.py's tests run as a verify stage of the default context"
+  - "apply-spec no longer has the builder confirm its own criteria"
+  - "deliver-spec and deliver-series open a draft PR with Not delivered when a verdict stays unmet"
+  - "an OpenSpec change and its account, judged by accept-spec, are committed under skills/accept-spec/examples/openspec/ and cited by this spec's account"
