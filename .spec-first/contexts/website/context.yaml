@@ -29,5 +29,4 @@ verify:
 
 state:
   active: {}
-  planned:
-    2026-12-25-2301b: "website calls accept-spec optional -> .spec-first/specs/planned/2026-12-25-2301b-website-acceptance-optional.yaml"
+  planned: {}

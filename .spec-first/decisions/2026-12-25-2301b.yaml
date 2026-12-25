@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-2301b
+decisions:
+- category: Scope
+  chose: The compare cell for code checked after the build goes back to p
+  over: keeping y with an optional judge
+  reason: By default the builder checks its own done list and the gate runs the stages; the independent judge exists but runs only on request, as the cells of other methods with optional checks are rated p.
+- category: Scope
+  chose: The compare page names the measured false alarm beside the gaps
+  over: the gaps alone
+  reason: The operator weighs false alarms above missed gaps; the page states both, as README does.
