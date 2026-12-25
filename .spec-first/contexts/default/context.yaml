@@ -47,5 +47,4 @@ evidence_roots:
 
 state:
   active: {}
-  planned:
-    2026-12-25-2301a: "accept-spec optional again, offered by apply-spec -> .spec-first/specs/planned/2026-12-25-2301a-acceptance-optional.yaml"
+  planned: {}

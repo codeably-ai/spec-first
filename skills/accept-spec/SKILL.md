@@ -1,6 +1,6 @@
 ---
 name: accept-spec
-description: "After the build, before the commit: a fresh agent judges every done criterion met, unmet or not applicable; a script checks its evidence. Run by apply-spec, or on another method's plan."
+description: "Optional, after the build and before the commit: a fresh agent judges every done criterion met, unmet or not applicable; a script checks its evidence. Also on another method's plan."
 user-invocable: true
 allowed-tools: Bash(python3 *)
 ---
@@ -9,7 +9,7 @@ allowed-tools: Bash(python3 *)
 
 Decides whether a spec delivered: ONE fresh agent, which did not build the change, gives every done criterion a verdict with evidence, and a script checks that evidence against the repository. It also judges a plan written with another method (an OpenSpec change, a Spec Kit spec, a superpowers plan).
 
-It is the step between apply-spec and deliver-spec: apply-spec's step 9 runs it once the build is finished, and it replaces the builder's own check of its done list. In a series, deliver-series runs it for each spec a builder stops on. On another method's plan it is run by hand ("run accept-spec on plan {path}"). Run it in the main thread: the judge is a fresh subagent, and only the main thread holds the Agent tool. Run it in the worktree that holds the build.
+It is optional and run by hand, once the build is finished and before its commit: "run accept-spec on spec {id}" (apply-spec offers it) or "run accept-spec on plan {path}". It adds a second opinion to the builder's own check of its done list; the flow works without it. Run it in the main thread: the judge is a fresh subagent, and only the main thread holds the Agent tool. Run it in the worktree that holds the build.
 
 The account is a file of its own, `.{project}/runs/{id}-acceptance.yaml` for a spec, `acceptance/{name}.yaml` at the repository root for another method's plan; its shape is `templates/runs/acceptance.yaml`. It is committed with the code.
 
@@ -33,11 +33,11 @@ criteria_source: ".{project}/specs/done/{id}-{label}.yaml" # another method: the
 criteria: []
 ```
 
-Paths are relative to the repository root. Stage the build, so new files are part of what the judge reads, and note the base the change is judged against: the merge-base, or in a series group the commit of the spec built before this one.
+Paths are relative to the repository root. Stage the build, so new files are part of what the judge reads, and note the merge-base the change is judged against.
 
 ```bash
 git add -A
-git merge-base HEAD origin/{default-branch}      # in a series group after its first spec: that spec's commit
+git merge-base HEAD origin/{default-branch}
 ```
 
 ## 3. Spawn one judge
@@ -63,13 +63,12 @@ It checks that every criterion of the source is judged exactly once and verbatim
 
 - Exit 0: the account holds. Go to step 5.
 - Exit 1: send the printed lines back to the same judge (SendMessage); it fixes its evidence and wording. Re-run until 0.
-- Exit 2: usage error, fix the call or the account's head. Exit 3, or `python3` missing: tell the user **"acceptance check did not run"** and why, and stop: the spec is not delivered until the check runs. A check that did not run is never a pass.
+- Exit 2: usage error, fix the call or the account's head. Exit 3, or `python3` missing: tell the user **"acceptance check did not run"** and why. A check that did not run is never a pass; the spec can still be delivered without an account.
 
 ## 5. Act on the verdicts
 
 - **Every verdict met or not_applicable**: report the verdicts to the user. The spec goes on to `/spec-first:deliver-spec`, which commits the account beside the code.
-- **Any unmet**: the builder makes one fix for the unmet criteria. Then spawn a NEW judge with an emptied `criteria:` (step 3) and check again (step 4).
-- **Still unmet after that fix**: the spec ships as a draft. Prefix its `done.md` line with `partly delivered:`; deliver-spec then opens the pull request as a draft with a **Not delivered** section listing each unmet criterion and its reason (in a series, deliver-series does so for the series PR).
+- **Any unmet**: report each with the judge's reason. The user decides: fix it, then spawn a NEW judge with an emptied `criteria:` (step 3) and check again (step 4), or go on as it is. A verdict is a finding, not a block.
 
 Report each criterion with its verdict, and the account's path.
 

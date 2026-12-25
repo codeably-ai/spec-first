@@ -76,7 +76,8 @@ You:  I want a todo list that keeps its items after a reload.
 
 /spec-first:create-spec
 /spec-first:review-spec
-/spec-first:apply-spec      # ends with accept-spec: a fresh judge per done criterion
+/spec-first:apply-spec
+/spec-first:accept-spec     # optional: a fresh judge per done criterion
 /spec-first:deliver-spec
 ```
 
@@ -240,8 +241,8 @@ By hand, it's four steps:
 | `/spec-first:bootstrap-project` | Sets up the method in a new or existing project |
 | `/spec-first:create-spec` | Writes a spec and commits it on `spec/{id}` in a new worktree |
 | `/spec-first:review-spec` | Runs the evidence check, then gets a fresh reviewer's verdict before any code is written |
-| `/spec-first:apply-spec` | Implements the active spec up to its done criteria, then runs accept-spec |
-| `/spec-first:accept-spec` | Run by apply-spec before the commit: a fresh agent judges every done criterion met, unmet or not applicable, and a script checks its evidence. On 30 shipped specs it found 4 with a gap the builder's own check had passed, one of them a bug. Also judges an OpenSpec, Spec Kit or superpowers plan |
+| `/spec-first:apply-spec` | Implements the active spec up to its done criteria |
+| `/spec-first:accept-spec` | Optional, after apply-spec: a fresh agent judges every done criterion met, unmet or not applicable, and a script checks its evidence. On 30 shipped specs it found 4 with a gap the builder's own check had passed, one of them a bug, and raised one false alarm. Also judges an OpenSpec, Spec Kit or superpowers plan |
 | `/spec-first:deliver-spec` | Commits through the gate, reads the verdict, pushes and opens the pull request |
 | `/spec-first:deliver-series` | Takes a whole series of specs to one pull request: review, parallel builders, merged-tree verify, CI |
 | `/spec-first:log-decision` | Records a design decision in the spec's decision file |

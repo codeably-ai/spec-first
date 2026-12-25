@@ -257,11 +257,11 @@ Every spec used to add a line to `state.done` in a `context.yaml`, and two spec 
 
 Exit 1 means refused and nothing changed: show the reason. A branch that was cut before the migration and still adds a `state.done` line conflicts with the migrated base in `context.yaml`: move its line into `done.md` by hand.
 
-### 3m. 2.10.0: a fresh judge accepts every spec before its commit
+### 3m. 2.10.0: an optional fresh judge, and done lines the repository can show
 
-From 2.10.0, apply-spec's step 9 runs accept-spec: a fresh agent judges every done criterion against the staged build, and deliver-spec commits its account (`runs/{id}-acceptance.yaml`) with the code. It replaces the builder's own check of its done list and costs one judge per spec. Nothing in the project is renamed or configured. Walk the operator through two offers, each with the before/after approval of 3c.2:
+From 2.10.0, accept-spec is available: run by hand after apply-spec, a fresh agent judges every done criterion against the staged build, and deliver-spec commits its account (`runs/{id}-acceptance.yaml`) with the code when one exists. It is optional; without it the flow is unchanged. Nothing in the project is renamed or configured. Walk the operator through two offers, each with the before/after approval of 3c.2:
 
-1. **Root instructions.** In `AGENTS.md` (or `CLAUDE.md`), offer steps 12 (Accept) and 13 (Deliver) and the acceptance brief from `templates/prompt.md`, and the review brief's new last sentence (a done line is checkable in the repository).
+1. **Root instructions.** In `AGENTS.md` (or `CLAUDE.md`), offer steps 12 (Accept, optional) and 13 (Deliver) and the acceptance brief from `templates/prompt.md`, and the review brief's new last sentence (a done line is checkable in the repository).
 2. **The account template.** Offer to copy `templates/runs/acceptance.yaml` into `.{project}/runs/`.
 
 ### 4. Ask approval

@@ -4,6 +4,7 @@ One line per finished spec, newest first: `- {id}: {what shipped, in what area} 
 Search it for the area you touch; never read it front to back. Merged with merge=union (.gitattributes):
 add or replace your own line, never reorder the others.
 
+- 2026-12-25-2301a: accept-spec optional again: apply-spec checks its own done list and offers the judge, deliver-spec/deliver-series need no account, an unmet verdict is the user's call (no draft path); workflow, prompt.md, AGENTS.md, update-project 3m, README -> .spec-first/specs/done/2026-12-25-2301a-acceptance-optional.yaml
 - 2026-12-25-c0c7: accept-spec in the flow: apply-spec step 9 runs it, deliver-spec commits its account, deliver-series accepts per spec; reads done_when:/definition_of_done:; not_applicable only for gate/release/deploy/live lines; review-spec refuses such done lines -> .spec-first/specs/done/2026-12-25-c0c7-acceptance-in-flow.yaml
 - 2026-12-25-0787: accept-spec, opt-in and standalone: a fresh agent judges every done criterion, check-account.py checks the account (templates/runs/acceptance.yaml), an OpenSpec example, acceptance-tests verify stage; wiring deferred; release 2.10.0 -> .spec-first/specs/done/2026-12-25-0787-acceptance-check-skill.yaml
 - 2026-12-02-c6ab: The visible name is codeably: README graphics (codeably.svg), field report, FAQ, examples/codeably, a codeably-skills evidence case, site key codeablyUrl; Agent Smith only as the former name -> .spec-first/specs/done/2026-12-02-c6ab-codeably-name-visible.yaml

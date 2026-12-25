@@ -52,19 +52,17 @@ Spawn one background subagent per group. It has no conversation history, so put 
 - the worktree path and branch, and that it works only there (absolute paths, no `cd` into other checkouts);
 - the specs in build order, with their paths;
 - the project's rules: the root `AGENTS.md` (or `CLAUDE.md` in a project without one), each context's coding principles, and the decisions files its specs require;
-- the instruction to run `/spec-first:apply-spec` for each spec and stop before its commit, reporting the spec as built (apply-spec step 9: a builder cannot spawn the judge). On being resumed with "commit", commit it exactly as deliver-spec step 2 says, the acceptance account included: one commit per spec, `feat: {short description} ({id})`, a literal `-m`, never piped, never built with `$(...)`, and the commit command on its own (no heredoc in the same command line);
+- the instruction to run `/spec-first:apply-spec` for each spec, then commit it exactly as deliver-spec step 2 says: one commit per spec, `feat: {short description} ({id})`, a literal `-m`, never piped, never built with `$(...)`, and the commit command on its own (no heredoc in the same command line);
 - after each commit, read the gate's ledger line for that spec (deliver-spec step 3). No line means the gate never ran on that commit: run the verify stages by hand and say so;
 - the gates of all builders share one machine. A timing-bound test that fails under that load and passes alone is re-run once and named in the report, not hidden;
 - no push, no pull request, no merge;
-- report: each spec's commit sha, its ledger line, its acceptance verdicts, what is proven only by tests, and anything left open.
+- report: each spec's commit sha, its ledger line, its acceptance verdicts when an account exists, what is proven only by tests, and anything left open.
 
 Wait for every builder's notification. Do not predict a result that has not arrived.
 
-Each time a builder stops on a built spec, run `/spec-first:accept-spec` on it in the builder's worktree. The judge's base is the commit of the spec the builder delivered before it in the group, or the merge-base for the group's first spec. Then resume the builder with SendMessage: with the unmet criteria and their reasons for its one fix (then a new judge), or with "commit". A criterion still unmet after the fix: the builder commits with its `done.md` line prefixed `partly delivered:`, and the series PR goes out as a draft (step 10).
-
 ## 5. Check what the builders report
 
-For every spec: a commit exists with `({id})` in its subject and carries `runs/{id}-acceptance.yaml`, and a `passed` ledger line, from the plugin's hook or with `gate: git` from the commit-msg hook (or `gate: project`), names that spec, that tree and that commit's parent. A spec without one never met a gate; run its stages by hand on its branch before merging it.
+For every spec: a commit exists with `({id})` in its subject, and a `passed` ledger line, from the plugin's hook or with `gate: git` from the commit-msg hook (or `gate: project`), names that spec, that tree and that commit's parent. A spec without one never met a gate; run its stages by hand on its branch before merging it.
 
 ## 6. Merge into one integration branch
 
@@ -114,8 +112,7 @@ Write the body in plain language for the person who deploys it:
 - one line saying which series and specs it contains;
 - **Upgrade impact**: what an operator must change, or "Deploying this needs no infrastructure change", followed by each opt-in;
 - **What changed**: per spec or group, what is different for a user and why, in a sentence or two each;
-- **Verification**: that every spec commit passed the gate, each spec's acceptance verdicts, and the results on the merged tree (test counts per suite, build);
-- **Not delivered**: for a spec marked `partly delivered:`, each unmet criterion and the judge's reason; the PR then opens with `--draft`;
+- **Verification**: that every spec commit passed the gate, each spec's acceptance verdicts when an account exists, and the results on the merged tree (test counts per suite, build);
 - **Not proven live**: each `proven_live` item, everything only tests prove;
 - **Open**: anything found and not fixed, with the spec that will fix it.
 
