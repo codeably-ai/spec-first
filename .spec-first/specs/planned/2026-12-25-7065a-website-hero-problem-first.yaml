@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-25-7065a
+goal: "spec-first.dev opens with the problem (agents forget, drift, keep no why) and the three files that answer it, from artboard 3 of the approved mock; the README opens the same way."
+
+applies_to: "website"
+
+requires: []
+
+facts:
+  - claim: "The hero opens with the kicker 'Spec-first agentic development', the h1 'Vibe coding is dead. Talk it through, the rest is guided.' and a lede about four commands"
+    evidence: "website/src/index.njk:9-12"
+  - claim: "The install line, Install button and the MIT/YAML/any-agent facts sit beside the lede in .hero-split"
+    evidence: "website/src/index.njk:11-23"
+  - claim: "The animated VS Code scene is the second half of the hero, right below the text"
+    evidence: "website/src/index.njk:25-178"
+  - claim: "main.js drives the scene through .vsc, .ide-stage and .ide-steps only, not through the hero text"
+    evidence: "website/src/static/main.js:56-59"
+  - claim: "Hero layout rules: .hero-ide .wrap is a block, .hero-split is two columns down to 980px, the scene has a top margin"
+    evidence: "website/src/static/styles.css:463-484"
+  - claim: "The page already has a codeably band, 'Built this way', further down"
+    evidence: "website/src/index.njk:393-410"
+  - claim: "The link colour --cobalt and --warn have light and dark values"
+    evidence: "website/src/static/tokens.css:77-82, :97-98"
+  - claim: "README tagline is 'Your coding agent writes the code. This makes it write down why, too.' and 'What it is' starts with what spec-first is, not the problem"
+    evidence: "README.md:8, :31-33"
+  - claim: "Artboard 3: eyebrow, h1 'Your agent forgets, drifts and never writes down why.', subline, install line, 'Three problems, three files', 'Then four commands', a codeably band"
+    evidence: "observed: 2026-12-25 mock SpecFirst.dc.html (artifact EpGwX6WBRAyX3PzZYKsk5W), approved by the operator"
+
+scope:
+  in: "index.njk hero, hero styles in styles.css, README tagline and 'What it is' first paragraph"
+  out: "Sections from the strip down, the meta description and title, the banner SVGs, the compare page (2026-12-25-7065b)"
+
+decisions:
+  - key: "The eyebrow replaces the kicker; the search term stays in title, meta description and the FAQ heading"
+  - key: "No second codeably band: the existing 'Built this way' band carries it"
+  - key: "Mock colours map to tokens: orange highlight to --cobalt, problem labels to --warn, so dark mode keeps working"
+  - key: "Command row uses the real names (/spec-first:create-spec …), not the mock's short ones"
+
+steps:
+  - id: hero-text
+    action: "index.njk: eyebrow 'Vibe coding is dead · talk it through, the rest is guided', h1 with 'never writes down why.' in <em>, the mock's subline, then install line, Install button and facts"
+  - id: problems
+    action: "Add a 'Three problems, three files' row of three cards after the hero text: forgets -> context.yaml, drifts -> a spec checked against your code by an agent that never saw the chat, nobody kept the why -> decisions/"
+  - id: commands
+    action: "Add a 'Then four commands' row: create-spec, review-spec, apply-spec, deliver-spec, one line each from the mock"
+  - id: scene
+    action: "Keep the scene markup unchanged after the commands row, under a short label saying it is an example session"
+  - id: styles
+    action: "styles.css: single-column hero, .problems and .cmds grids from tokens, min-width: 0 on grid children, one column at 640px"
+  - id: readme
+    action: "README.md: tagline becomes the new headline; 'What it is' first paragraph opens with the three problems, then says what spec-first is"
+
+upgrade_impact: "nothing: website and README only"
+
+proven_live: "The build and link/consent checks prove the page builds; a headless screenshot shows the 375 px layout; only a real browser shows dark mode and that the scene still animates"
+
+tests:
+  - "npm run build in website/ passes, with check-links and check-consent"
+
+done:
+  - "The h1 reads 'Your agent forgets, drifts and never writes down why.' and the eyebrow line is above it"
+  - "Hero order in index.njk: eyebrow, h1, subline, install, problems row, commands row, scene"
+  - "No horizontal scroll at 375 px: a headless Chrome screenshot of the built page at 375 px wide shows no clipped content"
+  - "README line 8 and the first paragraph of 'What it is' lead with the problem; the rest of the README is unchanged"

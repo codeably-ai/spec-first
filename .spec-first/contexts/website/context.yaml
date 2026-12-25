@@ -29,4 +29,6 @@ verify:
 
 state:
   active: {}
-  planned: {}
+  planned:
+    2026-12-25-7065a: "Hero opens with the problem and three files -> .spec-first/specs/planned/2026-12-25-7065a-website-hero-problem-first.yaml"
+    2026-12-25-7065b: "Compare page: what your method checks, eight methods -> .spec-first/specs/planned/2026-12-25-7065b-compare-checks-framing.yaml"
