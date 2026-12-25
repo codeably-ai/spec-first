@@ -4,6 +4,7 @@ One line per finished spec, newest first: `- {id}: {what shipped, in what area} 
 Search it for the area you touch; never read it front to back. Merged with merge=union (.gitattributes):
 add or replace your own line, never reorder the others.
 
+- 2026-12-25-9d44: website home hero answers its headline in one line (memory, what you agreed, why) and its three cards say what you get, titles --ok -> .spec-first/specs/done/2026-12-25-9d44-website-hero-answers.yaml
 - 2026-12-25-2301b: website calls accept-spec optional (compare cell back to p, 30-spec result with its false alarm, home skills table, llms.txt) -> .spec-first/specs/done/2026-12-25-2301b-website-acceptance-optional.yaml
 - 2026-12-25-89ec: website: accept-spec runs before every spec-first commit with its 30-spec result (compare page), listed in the home skills table and llms.txt, ten skills -> .spec-first/specs/done/2026-12-25-89ec-compare-acceptance-wording.yaml
 - 2026-12-25-7065b: Compare page asks what your method checks before and after the build: eight methods on nine rows read 2026-12-25, one colour rule, accept-spec shown as opt-in, how to add spec-first's checks; FAQ, README, llms.txt, home card and field report follow -> .spec-first/specs/done/2026-12-25-7065b-compare-checks-framing.yaml

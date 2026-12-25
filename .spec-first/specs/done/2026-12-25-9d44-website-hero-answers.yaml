@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-25-9d44
+goal: "The home hero keeps its problem headline, answers it in one short line, and its three cards say what you get instead of what goes wrong."
+
+applies_to: "website"
+
+requires: [2026-12-25-7065a]
+
+facts:
+  - claim: "Under the headline a long lede lists the spec, the fresh check, the gate and 'You decide, once, on the spec.'"
+    evidence: "website/src/index.njk:10-11"
+  - claim: "The cards sit under the label 'Three problems, three files'; each has a problem title, a problem sentence and an answer line."
+    evidence: "website/src/index.njk:23-27"
+  - claim: "Card titles are coloured --warn and the answer line carries a rule above it, separating it from the problem sentence."
+    evidence: "website/src/static/styles.css:492, :500-502"
+  - claim: "The four commands below the cards name the review and the commit that lands only when green."
+    evidence: "website/src/index.njk:31-37"
+  - claim: "observed: the operator found the hero all negative and the lede too much, and chose a three-point line, 2026-12-25"
+    evidence: "observed: operator in conversation, 2026-12-25"
+
+assumptions: []
+
+scope:
+  in: "index.njk lede, card label, card titles and text; styles.css card title colour and answer rule"
+  out: "The headline stays (operator). README's problem section and the compare page: not asked."
+
+decisions:
+  - key: "The lede answers the three points of the headline in their order, so cards and line mirror each other"
+  - key: "Card titles move from --warn to --ok: a gain, not a warning; the rule above the answer goes with the problem sentence"
+
+steps:
+  - id: copy
+    action: "index.njk :11 lede 'spec-first gives it a memory, holds it to what you agreed, and writes down why.'; :23 label 'Three files, three answers'; cards 'It picks up where it left off', 'It builds what you agreed', 'You still know why, months later', each only its answer line, which keeps class answer, the first ending 'A new session reads them and carries on.'"
+  - id: style
+    action: "styles.css :500 title colour --ok; :502 drop border-top and padding-top; :492 comment names the three answers"
+
+upgrade_impact: "nothing"
+
+proven_live: "the website build proves the page renders; only a reader shows it reads right"
+
+tests:
+  - "website build (npm run build) green"
+
+done:
+  - "index.njk has the short lede, the new label and three card titles, no card problem sentence, and 'You decide, once' appears nowhere under website/src"
+  - "styles.css colours card titles --ok and draws no rule above the answer line"
+  - "card 1's answer line ends 'A new session reads them and carries on.'"

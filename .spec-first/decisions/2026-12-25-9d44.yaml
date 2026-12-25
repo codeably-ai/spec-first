@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-9d44
+decisions:
+- category: Scope
+  chose: Keep the problem headline, answer it in one three-point line, and turn the cards into gains
+  over: the long lede that listed spec, fresh check, gate and 'You decide, once', and cards that restated each problem
+  reason: 'decider: operator (2026-12-25). The hero read all negative and too long; the gate and the review are named again in the four commands below.'
+- category: Implementation
+  chose: '"gives it a memory" in the lede'
+  over: '"makes sure it remembers", the wording first proposed'
+  reason: The reviewer's cut. spec-first writes files every session is told to read (templates/prompt.md); it cannot guarantee the agent remembers.
+- category: Implementation
+  chose: Label "Three files, three answers"
+  over: '"Three files, three things you keep"'
+  reason: The reviewer's cut. "It builds what you agreed" is not something you keep.
