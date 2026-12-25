@@ -29,4 +29,5 @@ verify:
 
 state:
   active: {}
-  planned: {}
+  planned:
+    2026-12-25-89ec: "compare page: accept-spec in the flow -> .spec-first/specs/planned/2026-12-25-89ec-compare-acceptance-wording.yaml"
