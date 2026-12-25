@@ -6,7 +6,8 @@ come from, and one verdict per criterion. This script checks the account's shape
 judgement:
 
 - every criterion of `criteria_source` appears in `criteria[]` exactly once and verbatim, and no
-  other criterion does. A spec's path as source: its `done:` list. A list as source (another
+  other criterion does. A spec's path as source: its `done:` list, or in an older spec its
+  `done_when:` or `definition_of_done:` (the first present). A mapping criterion is matched as written. A list as source (another
   method's plan): each item must also stand verbatim in a file of the plan;
 - every verdict is met, unmet or not_applicable; a verdict other than met carries a reason;
 - every evidence passes review-spec's check() (paths are files, lines inside them, observations
@@ -32,7 +33,7 @@ import os
 import sys
 
 try:
-    import yaml  # noqa: F401  (check-evidence needs it too; say so here, in this script's words)
+    import yaml
 except ImportError:
     print("acceptance check did not run: needs PyYAML (pip install pyyaml)", file=sys.stderr)
     sys.exit(3)
@@ -40,6 +41,7 @@ except ImportError:
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK_EVIDENCE = os.path.join(HERE, os.pardir, os.pardir, "review-spec", "scripts", "check-evidence.py")
 VERDICTS = ("met", "unmet", "not_applicable")
+DONE_KEYS = ("done", "done_when", "definition_of_done")
 
 
 def load_check_evidence(path=CHECK_EVIDENCE):
@@ -89,6 +91,21 @@ class Source:
         self.problems = problems
 
 
+def done_criteria(document):
+    """A spec's criteria: the first of DONE_KEYS it carries; a mapping item stays a mapping."""
+    for key in DONE_KEYS:
+        if document.get(key):
+            return [criterion_key(item) for item in document[key]]
+    return []
+
+
+def criterion_key(item):
+    """The form two criteria are compared in: text, or a mapping rendered with sorted keys."""
+    if isinstance(item, dict):
+        return yaml.safe_dump(item, sort_keys=True, allow_unicode=True, default_flow_style=True).strip()
+    return text(item)
+
+
 def spec_source(spec_rel, plan_rel, account_rel, repo_root):
     spec_path = os.path.join(repo_root, spec_rel)
     if not os.path.isfile(spec_path):
@@ -96,7 +113,7 @@ def spec_source(spec_rel, plan_rel, account_rel, repo_root):
     document = ce.load_yaml(spec_path) or {}
     if not isinstance(document, dict):
         raise ce.UsageError("%s is not a spec" % spec_rel)
-    expected = [text(item) for item in document.get("done") or []]
+    expected = done_criteria(document)
     refused = [plan_rel, account_rel, spec_rel]
     roots = {}
     meta = ce.meta_dir_of(spec_path)
@@ -107,7 +124,8 @@ def spec_source(spec_rel, plan_rel, account_rel, repo_root):
             refused.append("%s/decisions/%s.yaml" % (meta_rel, spec_id))
         refused += ["%s/specs/planned/" % meta_rel, "%s/specs/active/" % meta_rel]
         roots = dict(ce.context_roots(meta))
-    problems = [] if expected else ["%s has no done: criteria to judge" % spec_rel]
+    problems = [] if expected else ["%s has no criteria to judge under %s" % (
+        spec_rel, ", ".join(k + ":" for k in DONE_KEYS))]
     return Source(expected, refused, roots, problems)
 
 
@@ -175,7 +193,7 @@ def check_account(account, repo_root, overrides):
     if not isinstance(entries, list):
         raise ce.UsageError("%s: criteria: is a list" % account)
     entries = [e for e in entries if isinstance(e, dict)]
-    judged = collections.Counter(text(e.get("criterion")) for e in entries)
+    judged = collections.Counter(criterion_key(e.get("criterion")) for e in entries)
     for criterion in source.expected:
         if judged[criterion] == 0:
             failures.append('%s: "%s" — not judged (missing, or its wording changed)' % (account, criterion))
@@ -186,7 +204,7 @@ def check_account(account, repo_root, overrides):
             failures.append('%s: "%s" — not a criterion of %s' % (
                 account, criterion, source_value if isinstance(source_value, str) else "the confirmed list"))
     for entry in entries:
-        criterion = text(entry.get("criterion"))
+        criterion = criterion_key(entry.get("criterion"))
         failures += ['%s: "%s" — %s' % (account, criterion, p) for p in criterion_problems(entry, policy)]
     return failures
 

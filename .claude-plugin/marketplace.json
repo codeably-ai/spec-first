@@ -15,7 +15,7 @@
         "source": "url",
         "url": "https://github.com/codeably-ai/spec-first.git"
       },
-      "description": "10 skills and a commit gate for spec-first agentic development (specification-driven): bootstrap projects, create specs in their own worktree, review specs against the code, apply them, deliver them as a pull request or a whole series as one, have a fresh agent judge their done criteria (opt-in), log decisions, sync methodology updates. The gate runs the verify stages at every spec commit.",
+      "description": "10 skills and a commit gate for spec-first agentic development (specification-driven): bootstrap projects, create specs in their own worktree, review specs against the code, apply them, deliver them as a pull request or a whole series as one, have a fresh agent judge every done criterion before the commit, log decisions, sync methodology updates. The gate runs the verify stages at every spec commit.",
       "version": "2.10.0",
       "author": {
         "name": "Holger Leichsenring"

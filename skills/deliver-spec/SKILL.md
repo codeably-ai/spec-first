@@ -6,7 +6,7 @@ user-invocable: true
 
 # Deliver Spec
 
-The one owner of a spec's commit. Run it in the spec's worktree (branch `spec/{id}`) once apply-spec has verified the done criteria. Stop at the first failure and report it; never push past one.
+The one owner of a spec's commit. Run it in the spec's worktree (branch `spec/{id}`) once accept-spec has judged its done criteria (apply-spec step 9) and its account holds. No account, or "acceptance check did not run": stop and say so. Stop at the first failure and report it; never push past one.
 
 ## 1. Check the preconditions
 
@@ -21,7 +21,7 @@ If `gh auth status` fails, stop **before pushing** and tell the user: `gh` must 
 
 ## 2. Commit through the gate
 
-Stage the spec's work: code, tests, the spec now in `specs/done/`, `decisions/{id}.yaml`, the `done.md` line and the `context.yaml` state change. Note HEAD, then commit once, with a literal `-m`:
+Stage the spec's work: code, tests, the spec now in `specs/done/`, `decisions/{id}.yaml`, the acceptance account `runs/{id}-acceptance.yaml`, the `done.md` line and the `context.yaml` state change. Note HEAD, then commit once, with a literal `-m`:
 
 ```bash
 git add -A
@@ -63,10 +63,12 @@ gh pr create --base {default-branch} --head spec/{id} \
   --title "feat: {short description} ({id})" --body-file {body.md}
 ```
 
+A spec with a criterion still unmet after accept-spec's fix round (its `done.md` line starts `partly delivered:`) opens as a draft: add `--draft`, and a **Not delivered** section after **Done** listing each unmet criterion and the judge's reason.
+
 Write the body from the spec, in this order:
 
 - **Goal**: the spec's `goal:`.
-- **Done**: each `done:` criterion with how it was confirmed.
+- **Done**: each criterion with its verdict and evidence from the acceptance account.
 - **Tests**: each `tests:` entry, and who ran the verify stages: the plugin's gate (the ledger line), the project's gate, or this skill by hand (with any skipped stage and why).
 - **Decisions**: one line per entry of `decisions/{id}.yaml` (chose / over).
 - **Upgrade impact**: the spec's `upgrade_impact:`, or "nothing an operator must change".

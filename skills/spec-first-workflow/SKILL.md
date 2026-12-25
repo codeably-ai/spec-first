@@ -11,7 +11,7 @@ You are working in a project that follows the Specification-First Agentic Develo
 ## Core Loop
 
 ```
-Discuss → Write Spec → worktree + commit → review-spec → active/ → build → done/ → deliver-spec (commit through the gate, PR)
+Discuss → Write Spec → worktree + commit → review-spec → active/ → build → done/ → accept-spec (a fresh judge per done criterion) → deliver-spec (commit through the gate, PR)
 ```
 
 ## Directory Layout (v2.5)
@@ -83,7 +83,8 @@ For every spec, follow this order:
 9. **Log decisions** — one YAML per spec at `decisions/<spec-id>.yaml`, every non-obvious choice an entry in its `decisions:` list.
 10. **Update state** — remove the spec from `planned`/`active` in the relevant context's `context.yaml` and add its line to `contexts/<name>/done.md`: `- {id}: {what shipped} -> {pointer}`, newest first. `done.md` and `memory/MEMORY.md` merge with `merge=union` (`.gitattributes`).
 11. **Move spec file** — move from `active/` to `done/`.
-12. **Deliver**: `/spec-first:deliver-spec` commits once as `feat: {short description} ({id})`, reads the gate's verdict, pushes and opens the pull request.
+12. **Accept**: `/spec-first:accept-spec`, run by apply-spec: a fresh agent judges every done criterion against the staged build, a script checks its evidence; an unmet one gets one fix and a new judge.
+13. **Deliver**: `/spec-first:deliver-spec` commits once as `feat: {short description} ({id})`, reads the gate's verdict, pushes and opens the pull request.
 
 ## The Commit Gate
 

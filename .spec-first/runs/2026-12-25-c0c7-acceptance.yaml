@@ -1,0 +1,18 @@
+plan: ".spec-first/specs/done/2026-12-25-c0c7-acceptance-in-flow.yaml"
+criteria_source: ".spec-first/specs/done/2026-12-25-c0c7-acceptance-in-flow.yaml"
+criteria:
+  - criterion: "check-account.py judges a spec whose criteria are under done_when: or definition_of_done:, and its tests prove it"
+    verdict: met
+    evidence: "skills/accept-spec/scripts/check-account.py:44; skills/accept-spec/scripts/check-account.py:94-106; skills/accept-spec/scripts/check-account.py:127-128; skills/accept-spec/scripts/check-account.py:196-207; skills/accept-spec/scripts/test_check_account.py:177-202; observed: python3 -m unittest test_check_account -v in skills/accept-spec/scripts, 19 tests OK including the four SpecSource_/CheckAccount_Legacy tests, 2026-12-25"
+  - criterion: "apply-spec step 9, deliver-spec, deliver-series, spec-first-workflow, prompt.md and AGENTS.md run accept-spec between build and commit, and update-project offers it"
+    verdict: met
+    evidence: "skills/apply-spec/SKILL.md:113-119; skills/deliver-spec/SKILL.md:9; skills/deliver-spec/SKILL.md:24; skills/deliver-spec/SKILL.md:66-71; skills/deliver-series/SKILL.md:55-63; skills/deliver-series/SKILL.md:117-118; skills/spec-first-workflow/SKILL.md:14; skills/spec-first-workflow/SKILL.md:86-87; templates/prompt.md:58-59; templates/prompt.md:67-71; AGENTS.md:58-59; AGENTS.md:67-71; skills/update-project/SKILL.md:39-56; skills/update-project/SKILL.md:260-265"
+  - criterion: "accept-spec's brief limits not_applicable to gate, release, deploy and live lines"
+    verdict: met
+    evidence: "skills/accept-spec/SKILL.md:52; templates/prompt.md:71; AGENTS.md:71"
+  - criterion: "The review brief, in all three copies, and create-spec refuse a done line the repository cannot show"
+    verdict: met
+    evidence: "skills/review-spec/SKILL.md:31; AGENTS.md:65; templates/prompt.md:65; skills/create-spec/SKILL.md:88"
+  - criterion: "decisions/2026-12-25-c0c7.yaml holds a row per rerun criterion with was and is verdict and a reason for each change"
+    verdict: met
+    evidence: "templates/decision.schema.json:46-49; observed: parsed with python3 the was-is table in the first reason field of the spec decisions file (the script refuses that file as a path) and counted 60 rows over 30 specs, each with a was and an is verdict, totals matching its summary line, and a why on all 10 changed rows, 2026-12-25"

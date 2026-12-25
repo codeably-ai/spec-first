@@ -10,7 +10,7 @@
 plan: ".yourproject/specs/done/{id}-{label}.yaml"
 
 # Where the criteria come from.
-#   A spec: its path; the script reads its done: list.
+#   A spec: its path; the script reads its done: list (an older spec: done_when: or definition_of_done:).
 #   Another method's plan: the list the user confirmed, each item verbatim as it stands in a plan file.
 criteria_source: ".yourproject/specs/done/{id}-{label}.yaml"
 # criteria_source:

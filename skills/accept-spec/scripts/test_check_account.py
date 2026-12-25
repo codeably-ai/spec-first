@@ -169,6 +169,38 @@ class CheckAccountTests(unittest.TestCase):
         self.assertEqual({"criterion", "verdict", "evidence"}, set(document["criteria"][0]))
         self.assertIn("# reason:", body)
 
+    # --- older done keys and mapping criteria (2026-12-25-c0c7) --------------------------------
+
+    def spec_with(self, **keys):
+        self.write(SPEC, yaml.safe_dump(dict({"spec": "2026-12-25-abcd", "goal": "g"}, **keys)))
+
+    def test_SpecSource_DoneWhenOrDefinitionOfDone_ReadsThem(self):
+        for key in ("done_when", "definition_of_done"):
+            self.spec_with(**{key: DONE})
+            self.account([self.met(DONE[0]), self.met(DONE[1])])
+            self.assertExit(0, "acceptance account holds")
+
+    def test_SpecSource_NoDoneKey_NamesTheKeysLookedFor(self):
+        self.spec_with(steps=["s"])
+        self.account([])
+        self.assertExit(1, "no criteria to judge under done:, done_when:, definition_of_done:")
+
+    def test_SpecSource_DoneBeforeDoneWhen_ReadsDone(self):
+        self.spec_with(done=DONE, done_when=["an older line"])
+        self.account([self.met(DONE[0]), self.met(DONE[1])])
+        self.assertExit(0, "acceptance account holds")
+        self.account([self.met("an older line")])
+        self.assertExit(1, '"an older line" — not a criterion of')
+
+    def test_CheckAccount_LegacyMappingCriterionCopied_Matches(self):
+        # Old specs only: the schema keeps done items as strings.
+        mapping = {"when": "a thing is asked for", "then": "it exists"}
+        self.spec_with(done=[mapping, DONE[1]])
+        self.account([self.met({"then": "it exists", "when": "a thing is asked for"}), self.met(DONE[1])])
+        self.assertExit(0, "acceptance account holds")
+        self.account([self.met({"when": "a thing is asked for", "then": "it is there"}), self.met(DONE[1])])
+        self.assertExit(1, "not judged")
+
 
 if __name__ == "__main__":
     unittest.main()

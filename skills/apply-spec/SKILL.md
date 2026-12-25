@@ -110,11 +110,13 @@ If the spec touched multiple contexts, the line can live in whichever context ow
 
 Move the spec from `specs/active/` to `specs/done/`.
 
-### Step 9: Verify done criteria
+### Step 9: Accept the done criteria
 
-Go through every item in the spec's `done:` list. Confirm each one is satisfied. If any criterion is not met, address it before handing over.
+Run `/spec-first:accept-spec` on the spec: a fresh agent, which did not build it, judges every done criterion against the staged build and a script checks its evidence. Its verdicts replace your own check of the done list. An unmet criterion gets one fix and a new judge, as accept-spec step 5 says.
 
-Then stop: do not commit. Run `/spec-first:deliver-spec` — it runs the project's verify stages, commits, pushes and opens the pull request.
+Run as a series builder (a background subagent of deliver-series), you have no Agent tool to spawn the judge: stop here, before the commit, and report the spec as built. The main thread runs accept-spec and resumes you to fix or to commit.
+
+Then stop: do not commit. Run `/spec-first:deliver-spec` — it commits the build and its acceptance account through the gate, pushes and opens the pull request.
 
 ## Rules During Execution
 
