@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-7065b
+
+decisions:
+  - category: Scope
+    chose: "The page asks what the reader's method checks and how to add spec-first's checks to it"
+    over: "spec-first against four frameworks"
+    reason: |
+      The operator's framing. Most readers already use a method; the useful question is which check
+      their method is missing, not which tool wins.
+  - category: TradeOff
+    chose: "One colour rule for every column, spec-first included: green = a step does this by default; amber = optional, partial, report only, or the builder checking its own work; grey = not described"
+    over: "Green for every spec-first cell, as the old page had"
+    reason: |
+      spec-first's after-build check is the builder checking its own done criteria plus the verify stages,
+      so it is amber by the same rule that makes others amber. The living spec, format, tools and breadth
+      rows carry no colour, because neither answer is better.
+  - category: Scope
+    chose: "accept-spec appears only inside the after-build cell, the breadth cell and the 'after the build' item, each time as opt-in and being measured"
+    over: "Showing it as part of spec-first's flow, or as a green after-build cell"
+    reason: |
+      Operator ruling on 2026-12-25: accept-spec ships opt-in and enters the standard flow only once a
+      measurement shows it beats the builder's own check. It is described from the 0787 spec; every
+      sentence naming it and the skill count are re-checked against skills/accept-spec/SKILL.md once
+      0787 merges, before this PR merges.
+  - category: Implementation
+    chose: "Eight columns scroll inside .cmp-wrap at desktop width, with the first column sticky, opaque and 10em wide (7em below 640 px)"
+    over: "Squeezing every column into the page width, as 2026-10-28-cdc5 did for four"
+    reason: |
+      Nine columns of text cannot fit 1160 px and stay readable. border-collapse moved to separate so the
+      sticky cells keep their borders. A headless probe shows the first column's left edge unchanged
+      after scrolling the table, and no page-level horizontal scroll at 375 or 1440 px.
+  - category: TradeOff
+    chose: "The 2026-10-28-77b7 GSD choices still hold: parallel agents green, commit row amber"
+    reason: |
+      GSD's docs now add a worktree per plan by default, which strengthens the parallel cell. Ship gates
+      still stop the pull request, not a commit, so the commit row stays amber.
+  - category: Implementation
+    chose: "Cells corrected where the brief's research notes and the docs disagreed"
+    reason: |
+      Read on 2026-12-25: OpenSpec 2.x has no /opsx commands any more (skills instead), so no cell names
+      them. Spec Kit has no --timestamp on specify init; numbering counts by default and a timestamp mode
+      is opt-in. Kiro also runs as a VS Code extension and over ACP, not only in its own IDE and CLI.
+      superpowers has one task reviewer with two verdicts, not a separate spec review. Pocock's
+      git-guardrails is outside the 1.3.2 plugin. BMAD 7.3 has no QA persona in the core method.
+  - category: Implementation
+    chose: "The 'use with your method' items state each precondition: the facts: key for the evidence script, and the gate's id marker, context file, gate: git, per-clone hook, python3 with PyYAML and POSIX"
+    over: "A short 'works in any clone' line"
+    reason: |
+      The reviewers showed the script passes a file without facts: and the gate lets a commit through
+      ungated without its marker or prerequisites. A reader on another method would hit both.

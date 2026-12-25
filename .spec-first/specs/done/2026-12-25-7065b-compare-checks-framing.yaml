@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-25-7065b
+goal: "The compare page asks what your method checks before and after the build, across eight methods on nine rows read 2026-12-25, and shows how to add spec-first's checks to the one you use."
+
+applies_to: "website"
+
+requires: ["2026-12-25-0787", "2026-12-25-7065a"]
+
+facts:
+  - claim: "compare.njk frames the page as spec-first vs Spec Kit, BMAD and GSD: four columns, seven rows, sources dated 28 October 2026, a 'When to pick which' section"
+    evidence: "website/src/compare.njk:1-41"
+  - claim: "Old cells now outdated: BMAD 'Not described' for the pre-build check and parallel agents; Spec Kit numbering, which counts by default but has an opt-in timestamp mode"
+    evidence: "website/src/compare.njk:23, :27"
+  - claim: "The table scrolls inside .cmp-wrap at a min-width of 760px; y/p/n classes colour cells; the row header has no background"
+    evidence: "website/src/static/styles.css:293-298"
+  - claim: "2026-10-28-cdc5 made four columns fit desktop widths; 77b7 recorded the old GSD cell choices"
+    evidence: ".spec-first/specs/done/2026-10-28-cdc5-compare-table-width.yaml:1-30; .spec-first/decisions/2026-10-28-77b7.yaml:4-17"
+  - claim: "The FAQ entries also feed the FAQPage JSON-LD, on the home page only"
+    evidence: "website/src/_includes/layouts/base.njk:72-77"
+  - claim: "The comparison is named 'Spec Kit, BMAD and GSD' in the FAQ, llms.txt, the home page reading card, the field report and the README FAQ and Further reading"
+    evidence: "website/src/_data/faq.json:43-44; website/src/llms.txt.njk:15; website/src/index.njk:499; website/src/field-report.njk:94; README.md:378-380, :392"
+  - claim: "The commit gate gates only a message carrying a spec id in parentheses, needs a .{project}/contexts/*/context.yaml and runs its verify stages; the commit-msg hook gates only where gate: git is declared, is installed per clone, and --no-verify skips it"
+    evidence: "hooks/spec-gate.py:2-22, :72-75, :234-241, :293-298; hooks/install-git-hook.py:10-14"
+  - claim: "review-spec: a script resolves every cited file and line, then ONE fresh subagent with a verbatim brief answers BUILD, BUILD WITH CUTS or REFUSE; the brief is also in AGENTS.md for a fresh session by hand"
+    evidence: "skills/review-spec/SKILL.md:10-31; AGENTS.md:60-66"
+  - claim: "Decisions: one YAML per spec with category, chose, over, reason"
+    evidence: "skills/log-decision/SKILL.md:3; templates/decision.schema.json:30-46"
+  - claim: "A worktree per spec; ids from the UTC date plus four random hex digits; deliver-series builds groups that share no file at the same time"
+    evidence: "AGENTS.md:48; skills/create-spec/SKILL.md:15; skills/deliver-series/SKILL.md:35"
+  - claim: "Spec format: compact YAML with a JSON schema"
+    evidence: "templates/spec.schema.json:1-20"
+  - claim: "A Claude Code plugin (also installable in VS Code Copilot); Codex, Cursor, Copilot and other agents follow AGENTS.md, with the git hook as the gate"
+    evidence: "AGENTS.md:3-5, :54; README.md:55"
+  - claim: "skills/ holds nine skills today; 2026-12-25-0787 adds accept-spec as the tenth"
+    evidence: "observed: 2026-12-25 ls skills/ (9 directories) and the 0787 spec's scope"
+  - claim: "check-evidence.py reads facts[].evidence from any YAML file it is given"
+    evidence: "skills/review-spec/scripts/check-evidence.py:231-234, :271-273, :327"
+  - claim: "check-evidence.py passes a file with no facts: key (zero failures, exit 0)"
+    evidence: "skills/review-spec/scripts/check-evidence.py:270-279, :363-364"
+  - claim: "The git gate lets a commit through ungated without PyYAML, python3 or its copied gate file, and is POSIX only"
+    evidence: "hooks/spec-gate.py:42, :244-250; hooks/install-git-hook.py:19, :41-51"
+  - claim: "Review before build and the done-criteria pass are instructions in apply-spec; the gate runs only verify stages"
+    evidence: "skills/apply-spec/SKILL.md:21, :113-115; hooks/spec-gate.py:234-267"
+  - claim: "A done spec is never updated; spec-first keeps change records, no living behaviour spec"
+    evidence: "website/src/_data/faq.json:31-32"
+  - claim: "accept-spec (spec 2026-12-25-0787, not merged): a fresh agent gives each done criterion met, unmet or not applicable with evidence a script checks, also on another method's plan; the operator ruled it ships opt-in and is being measured, outside the standard flow"
+    evidence: "observed: 2026-12-25 .spec-first/specs/planned/2026-12-25-0787-acceptance-check-skill.yaml on branch spec/2026-12-25-0787; operator ruling relayed 2026-12-25"
+  - claim: "OpenSpec v2.4.2 MIT: human review before code, validate checks structure; openspec-verify-change scores completeness, correctness, coherence, report only, optional; no commit gate; optional design.md Decisions; living specs via ADDED/MODIFIED/REMOVED deltas then archive; Markdown scenarios; 30+ tools (45 in its matrix); 13 skills; /opsx commands gone since 2.0"
+    evidence: "observed: 2026-12-25 openspec.dev/docs (quickstart, skills, cli, supported-tools, upgrade-to-2), github.com/Fission-AI/OpenSpec"
+  - claim: "Spec Kit v1.5.1 MIT: analyze checks spec, plan, tasks against each other; converge checks code and appends tasks, blocks nothing; extension hooks are prompts; research.md decisions; parallel task markers, sequential or timestamp numbering, worktrees only via community extensions; four spec persistence models; 41 named integrations; 9 core commands, bug and assess extensions"
+    evidence: "observed: 2026-12-25 github.com/github/spec-kit README, docs/reference/agentic-sdd.md, docs/how-to/persisting-specs.md, docs/integrations/index.md, templates/commands/specify.md"
+  - claim: "Kiro (IDE 1.7.76, CLI 3.13.0, AWS licence): EARS requirements, design, tasks; Quick Spec; Analyze Requirements checks requirements against each other; optional property-based tests from requirements, IDE only; hooks can block a tool call, nothing commit-specific; Run all Tasks in parallel; living specs; IDE, CLI, VS Code extension, ACP"
+    evidence: "observed: 2026-12-25 kiro.dev/docs/specs (feature-specs, analyze-requirements, correctness, best-practices), kiro.dev/docs/hooks/types, kiro.dev/changelog"
+  - claim: "BMAD v7.3.0 MIT: dev agent traces callers first and halts blocked on a spec/code contradiction; review checks candidates against the code; red checks mark the run blocked, no git gate; rulings in result files, optional ADRs; ORCHESTRATE in worktrees; specs immutable; six specialists plus modules"
+    evidence: "observed: 2026-12-25 docs.bmad-method.org (build-a-change, autonomous-loop-contract, review-a-change, agents/amelia-dev, agents/agents), CHANGELOG.md"
+  - claim: "GSD v1.25.0 MIT: plan review resolves cited symbols against the source tree (on by default); verifier writes VERIFICATION.md, verify-work runs UAT; ship gates stop before the PR, no commit block on tests; CONTEXT.md and DISCUSSION-LOG.md; parallel waves in worktrees; about 70 commands"
+    evidence: "observed: 2026-12-25 github.com/open-gsd/gsd-core (branch next) README, docs/CONFIGURATION.md, docs/COMMANDS.md, docs/FEATURES.md"
+  - claim: "Matt Pocock's skills, plugin 1.3.2 MIT: grilling walks a design tree, sub-agents find facts, decisions go to the user; to-spec explores the repo; code-review has Standards and Spec axes, report only; implement-spec runs one implementer per ticket in its own worktree; git-guardrails (outside the plugin) blocks push and reset; 27 skills"
+    evidence: "observed: 2026-12-25 github.com/mattpocock/skills README, .claude-plugin/plugin.json, skills/*/SKILL.md"
+  - claim: "superpowers v7.1.0 MIT: brainstorming reads the code first; one task reviewer gives spec-compliance and quality verdicts and the next task waits; verification-before-completion is an instruction, the only hook is SessionStart; dated design doc and plan; worktrees, implementers never parallel; 16 harnesses; 15 skills"
+    evidence: "observed: 2026-12-25 github.com/obra/superpowers README, RELEASE-NOTES.md, hooks/hooks.json, skills/*/SKILL.md"
+
+scope:
+  in: "compare.njk, .cmp styles, and every mention of the comparison listed in the facts"
+  out: "Star counts; trial runs of the other tools; the accept-spec skill itself (2026-12-25-0787)"
+
+decisions:
+  - key: "A cell says only what the project's docs say on 2026-12-25; silence is 'Not described'"
+  - key: "Colour rule for every column, spec-first included: green = a dedicated step does this by default; amber = optional, partial, report only on a blocking row, or the builder checking its own work; grey = not described. Living spec, format, tools and breadth rows carry no colour"
+  - key: "accept-spec is never shown as standard flow or as a proven advantage: the after-build cell states today's check (done criteria checked by the builder, verify stages in the gate), then 'an independent check (accept-spec) is opt-in and being measured'"
+  - key: "Pre-build cells say what each does: GSD resolves cited symbols against the source and raises a needs-acknowledgement notice before approval; BMAD's dev agent halts on a spec/code contradiction once building starts; superpowers and Pocock read the code while designing, with no check of the finished plan"
+  - key: "Eight columns scroll inside .cmp-wrap at desktop width with a sticky, opaque first column; this supersedes cdc5's fit, which four columns allowed"
+  - key: "accept-spec is cited from the 0787 spec, per the operator; every accept-spec sentence (after-build cell, use-with section) and the skill count are re-checked against skills/accept-spec/SKILL.md once 0787 merges, before this PR merges"
+
+steps:
+  - id: table
+    action: "Rewrite compare.njk: new title, description, intro; eight columns; rows: checked against the code before the build, code checked against the spec after, commit or PR blocked on red, decision log, parallel agents, living spec or change record, spec format, agents and tools, breadth; sources with versions, dated 25 December 2026"
+  - id: use-with
+    action: "Add 'Use spec-first's checks with your method': the AGENTS.md review brief to a fresh session with an OpenSpec change or Spec Kit plan; for check-evidence.py, a YAML file with a top-level facts: key of claim/evidence entries; accept-spec only as opt-in and being measured; the git gate, which needs .{project}/contexts/*/context.yaml with verify: and gate: git, the hook in each clone, and a spec-first id (yyyy-MM-dd-xxxx) in parentheses in the commit message, so an OpenSpec or Spec Kit name alone is not gated; --no-verify skips it, and without python3, PyYAML or the copied gate (or on Windows) it lets commits through; the script passes a file without facts:, and the brief's upgrade_impact question may not apply"
+  - id: pick
+    action: "Rewrite 'When to pick which': OpenSpec living specs, Spec Kit breadth and integrations, Kiro IDE flow, BMAD roles, GSD autonomy, Pocock's interviews, superpowers' TDD discipline, then spec-first"
+  - id: style
+    action: "styles.css: .cmp min-width for eight columns, border-collapse: separate with border-spacing 0, first column and its header cell sticky with an opaque background, 10em wide, 7em below 640 px"
+  - id: mentions
+    action: "faq.json, README FAQ and Further reading, llms.txt, home reading card and field report name the new framing and December 2026"
+  - id: humanize
+    action: "Run all new copy through the humanizer guidance before the commit"
+
+upgrade_impact: "nothing: website and README only"
+
+proven_live: "The build and link/consent checks prove the page builds; cells were read from each project's docs on 2026-12-25 and only a reader's correction proves them right"
+
+tests:
+  - "npm run build in website/ passes, with check-links and check-consent"
+  - "Headless Chrome on /compare/ at 375 and 1440 px: page scrollWidth <= viewport; after scrolling .cmp-wrap right, the first column's left edge is unchanged"
+
+done:
+  - "Every cell traces to a fact above; no cell claims something spec-first does not ship, and accept-spec appears only inside the after-build cell and the use-with section"
+  - "No page or README line still calls the comparison 'Spec Kit, BMAD and GSD'"
+  - "The page is dated 25 December 2026 and has no star counts"
+  - "No sentence presents accept-spec as standard flow or proven; each mention says opt-in and being measured"
+  - "The PR says to merge after the 2026-12-25-0787 PR and to re-check every accept-spec sentence and the skill count against the merged skill first"
+  - "decisions/2026-12-25-7065b.yaml says whether the 77b7 GSD choices still hold"

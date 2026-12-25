@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-7065a
+
+decisions:
+  - category: Scope
+    chose: "The eyebrow line replaces the italic kicker 'Spec-first agentic development'"
+    over: "Keeping the kicker above the eyebrow"
+    reason: |
+      Two eyebrows over one headline read as noise. The search term stays in the title, the meta
+      description, the FAQ heading and faq.json, which is where 2026-10-27-aac1 needs it.
+  - category: Scope
+    chose: "No second codeably band in the hero"
+    over: "The mock's codeably band under the commands row"
+    reason: |
+      The page already has the 'Built this way' band further down. Two bands would say the same thing twice.
+  - category: Implementation
+    chose: "Mock colours mapped to tokens: the highlight to --cobalt, the problem labels to --warn, the review and deliver rules to --cobalt and --ok"
+    over: "The mock's literal orange and yellow"
+    reason: |
+      The coding principles forbid literal colours that work in one theme only. Light is the default, dark
+      follows prefers-color-scheme; both were checked in headless Chrome.
+  - category: Implementation
+    chose: "The h1 keeps the site's display font (Spectral, italic <em> in --cobalt), with the highlight inline"
+    over: "The mock's IBM Plex Mono 700 and a highlight on its own line"
+    reason: |
+      tokens.css loads Plex Mono only up to 600, and the rest of the page uses Spectral for headings.
+      The mock's highlight runs inline, so the display: block rule on h1 em went.
+  - category: Implementation
+    chose: "The command row uses the real names (/spec-first:create-spec ...)"
+    over: "The mock's short /create-spec"
+    reason: |
+      Every claim about the plugin must match a skill; the short form is not a command. The scene's step
+      pills keep their short labels, which name steps, not commands.
+  - category: Implementation
+    chose: "The forgets card says context.yaml and done.md know what is active, next and done"
+    over: "The mock's 'context.yaml knows what is done, active and next'"
+    reason: |
+      context.yaml's state holds active and planned only; the done list is done.md.
+  - category: TradeOff
+    chose: "The subline is the operator's line, 'You decide, once, on the spec.'"
+    over: "Rewording it to match every approval step"
+    reason: |
+      The operator wrote and approved it in the mock. 'Once' means the spec is the decision the work turns
+      on. Approving the plan in apply-spec and merging the pull request stay with the user.
+  - category: Implementation
+    chose: "Width measured with the page in a fixed-width iframe served over http, after three seconds"
+    over: "--window-size alone, measured at load"
+    reason: |
+      Headless Chrome on this machine reports 500 px for a 375 px window. At load the review stamp in
+      section 4 is still mid-animation at 1.25x and briefly reaches 383 px. That is existing behaviour
+      outside the hero; once settled the page is 375 px wide.

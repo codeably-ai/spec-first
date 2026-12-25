@@ -4,6 +4,8 @@ One line per finished spec, newest first: `- {id}: {what shipped, in what area} 
 Search it for the area you touch; never read it front to back. Merged with merge=union (.gitattributes):
 add or replace your own line, never reorder the others.
 
+- 2026-12-25-7065b: Compare page asks what your method checks before and after the build: eight methods on nine rows read 2026-12-25, one colour rule, accept-spec shown as opt-in, how to add spec-first's checks; FAQ, README, llms.txt, home card and field report follow -> .spec-first/specs/done/2026-12-25-7065b-compare-checks-framing.yaml
+- 2026-12-25-7065a: Hero opens with the problem (forgets, drifts, no why), three problems mapped to context.yaml, a checked spec and decisions/, the four commands, then the scene; README tagline and first paragraph match -> .spec-first/specs/done/2026-12-25-7065a-website-hero-problem-first.yaml
 - 2026-10-28-cdc5: Comparison table takes the full page width, so the GSD column is no longer cut off at desktop widths -> .spec-first/specs/done/2026-10-28-cdc5-compare-table-width.yaml
 - 2026-10-28-77b7: Comparison adds GSD as a fourth column from its README and COMMANDS.md read 2026-10-28; card, FAQ, field report, llms.txt and README name it -> .spec-first/specs/done/2026-10-28-77b7-compare-gsd.yaml
 - 2026-10-28-c3b9: Field report (/field-report/) with figures counted 2026-10-28, comparison with Spec Kit and BMAD (/compare/), five FAQ entries from the HN and Reddit threads, nav and reading links -> .spec-first/specs/done/2026-10-28-c3b9-website-field-report.yaml
