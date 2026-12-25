@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../templates/spec.schema.json
 spec: 2026-12-25-89ec
-goal: "The compare page says accept-spec runs in the flow before every commit, not that it is opt-in and being measured, and counts ten skills."
+goal: "The website says accept-spec runs before every spec-first commit and gives its measured result instead of opt-in, lists it with the skills, and counts ten."
 
 applies_to: "website"
 
@@ -9,6 +9,8 @@ requires: [2026-12-25-7065b, 2026-12-25-c0c7]
 facts:
   - claim: "Three places on the compare page call accept-spec opt-in or still being measured, and one counts nine skills plus accept-spec."
     evidence: "website/src/compare.njk:33, :96, :112"
+  - claim: "The home page counts 9 skills, and its skills table and llms.txt list name no accept-spec; :112 sits under the section for other methods, where no apply-spec runs it."
+    evidence: "website/src/index.njk:203, :454-460; website/src/llms.txt.njk:25-31; website/src/compare.njk:109-110"
   - claim: "observed: spec 2026-12-25-c0c7 (PR #33) makes apply-spec step 9 run accept-spec before every spec commit, 2026-12-25"
     evidence: "observed: commit e48a628 on spec/2026-12-25-0787, gate ledger passed, 2026-12-25"
 
@@ -17,15 +19,15 @@ assumptions:
     check: "merge order stated in both PR bodies"
 
 scope:
-  in: "the three sentences on website/src/compare.njk"
-  out: "the home page workflow, which still shows four steps: a spec of its own"
+  in: "compare.njk :33, :96, :112; index.njk :203 and its skills table; llms.txt.njk skills list"
+  out: "index.njk :257 'Four skills' stays: accept-spec runs inside apply-spec, the user still types four; the workflow picture"
 
 decisions:
   - key: "The 'code checked after the build' cell becomes y: a fresh judge per criterion now runs by default"
 
 steps:
   - id: wording
-    action: "Rewrite compare.njk :33, :96 and :112 to say accept-spec runs before every commit; ten skills and a commit gate; mark :33 y"
+    action: "compare.njk :33 y, accept-spec judges before every commit; :96 ten skills and a commit gate; :112 drops 'still being measured', keeps 'you run it', gives the 30-spec result; index.njk :203 10 and an accept-spec row; llms.txt an accept-spec line"
 
 upgrade_impact: "nothing"
 
@@ -35,4 +37,4 @@ tests:
   - "website build (npm run build) green"
 
 done:
-  - "compare.njk names accept-spec neither opt-in nor being measured, and counts ten skills"
+  - "No page under website/src calls accept-spec opt-in or being measured or counts nine skills, and the home skills table and llms.txt list accept-spec"
