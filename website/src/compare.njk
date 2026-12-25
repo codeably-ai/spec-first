@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
 permalink: /compare/
-title: "spec-first, Spec Kit, BMAD and GSD compared · spec-first"
-description: "How spec-first agentic development differs from GitHub Spec Kit, the BMAD Method and GSD: what is checked before the build, what blocks a commit, decisions, parallel agents and format."
+title: "What your method checks, before and after the build · spec-first"
+description: "spec-first, OpenSpec, Spec Kit, Kiro, BMAD, GSD, Matt Pocock's skills and superpowers: what each checks before and after the build, and what a red check stops."
 ---
 <main>
   <section>
@@ -10,31 +10,118 @@ description: "How spec-first agentic development differs from GitHub Spec Kit, t
       <div class="clause">
         <div class="no" aria-hidden="true"><i>§</i>C</div>
         <div>
-          <h2>spec-first, Spec Kit, BMAD and GSD</h2>
-          <p>All four write a spec or a plan before the code. They differ in what gets checked, and when.</p>
+          <h2>What your method checks, before and after the build</h2>
+          <p>Every method here writes a spec or a plan before the code. They differ in what gets checked, against what, and whether a red check stops anything. Find the column of the method you use, then see which of spec-first's checks you could add to it.</p>
         </div>
       </div>
 
       <div class="report">
         <div class="cmp-wrap">
           <table class="cmp">
-            <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">spec-first</th><th scope="col">Spec Kit</th><th scope="col">BMAD</th><th scope="col">GSD</th></tr></thead>
+            <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">spec-first</th><th scope="col">OpenSpec</th><th scope="col">Spec Kit</th><th scope="col">Kiro</th><th scope="col">BMAD</th><th scope="col">GSD</th><th scope="col">Pocock's skills</th><th scope="col">superpowers</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Spec checked against the code before the build</th><td class="y">A script resolves every cited file and line, then a fresh reviewer answers BUILD, BUILD WITH CUTS or REFUSE</td><td class="p">analyze checks spec, plan and tasks against each other</td><td class="n">Not described</td><td class="p">A plan checker reviews each plan, but its report is advisory and never blocks planning; research marked verified must cite path and line</td></tr>
-              <tr><th scope="row">Code checked against the spec after the build</th><td class="y">Done criteria, and the verify stages in the commit gate</td><td class="y">converge compares the code with the spec and adds missing tasks</td><td class="p">BMad Loop builds and verifies an epic unattended</td><td class="y">verify-work runs acceptance testing with diagnosis and fix plans; each phase ends with a verification file</td></tr>
-              <tr><th scope="row">Commit blocked while a check is red</th><td class="y">Built in</td><td class="p">Possible through extensions</td><td class="n">Not described</td><td class="p">Ship gates can block the pull request, not the commit</td></tr>
-              <tr><th scope="row">Decision log per change</th><td class="y">Chose, over, why: one file per spec</td><td class="p">decision.md for assessments</td><td class="p">Decisions carried as durable context</td><td class="p">CONTEXT.md locks decisions before planning, plus a discussion log per phase</td></tr>
-              <tr><th scope="row">Agents working in parallel</th><td class="y">A worktree per spec; ids from the date plus random hex</td><td class="n">Spec numbers come from counting the existing specs</td><td class="n">Not described</td><td class="y">Plans run in parallel waves, each executor in a fresh context</td></tr>
-              <tr><th scope="row">Spec format</th><td>YAML with a schema</td><td>Markdown</td><td>Markdown</td><td>Markdown plans with tagged task blocks</td></tr>
-              <tr><th scope="row">Breadth</th><td>A focused method: nine skills and a gate</td><td>Dozens of agent integrations, extensions, presets, bug and assessment processes</td><td>Personas for product, architecture, UX, development and testing, with modules</td><td>Projects, milestones and phases; dozens of commands, an autonomous mode, UI specs and many runtimes</td></tr>
+              <tr><th scope="row">Spec checked against the code before the build</th>
+                <td class="y">A script resolves every file and line the spec cites, then a fresh reviewer who never saw the chat answers BUILD, BUILD WITH CUTS or REFUSE</td>
+                <td class="n">Not described. You review proposal, specs and tasks before any code; validate checks structure</td>
+                <td class="n">Not described. analyze checks spec, plan and tasks against each other, and the plan is checked against the constitution</td>
+                <td class="n">Not described. Analyze Requirements checks the requirements against each other; plan mode reads the code first</td>
+                <td class="p">The dev agent traces callers and contracts before it edits, and stops if the code contradicts the spec, once the build has started</td>
+                <td class="y">Plan review resolves every symbol a plan cites against the source tree (on by default) and raises a notice before approval</td>
+                <td class="p">to-spec explores the repo first, and grilling sends sub-agents to look up facts. The finished spec is not checked</td>
+                <td class="p">Brainstorming reads the code before the design. The plan is checked against the design, not the code</td></tr>
+              <tr><th scope="row">Code checked against the spec after the build</th>
+                <td class="p">The building agent checks its own done criteria, and the commit gate runs your verify stages. An independent check (accept-spec) is opt-in and being measured</td>
+                <td class="p">verify-change scores completeness, correctness and coherence. Optional, report only</td>
+                <td class="y">converge compares the code with spec, plan and tasks, and appends the tasks that are missing</td>
+                <td class="p">Optional property-based tests derived from the requirements, in the IDE</td>
+                <td class="y">A review checks each finding against the code; the result file carries proof for every acceptance criterion</td>
+                <td class="y">A verifier writes a verification file per phase; verify-work runs acceptance testing with fix plans</td>
+                <td class="p">code-review has a Spec axis for missing, partial or wrong requirements. A skill you run, report only</td>
+                <td class="y">In subagent-driven development a task reviewer gives a spec-compliance verdict per task, and the next task waits for it</td></tr>
+              <tr><th scope="row">Commit or pull request blocked while a check is red</th>
+                <td class="y">A spec commit (its id in the message) is blocked until every verify stage passes. Outside Claude Code only with gate: git and the hook in that clone; --no-verify skips it</td>
+                <td class="n">Not described. validate exits 1 on structural errors, for your CI</td>
+                <td class="n">Not described. Extension hooks are prompts in the agent session</td>
+                <td class="p">A hook can block a tool call. Nothing commit-specific is described</td>
+                <td class="p">Red checks stop the run as blocked. No git or CI gate</td>
+                <td class="p">Ship gates stop before the pull request is created. Commits are not blocked on tests</td>
+                <td class="n">Not described. The separate git-guardrails skill blocks push and reset, not red tests</td>
+                <td class="n">Not described. verification-before-completion is an instruction, and the only hook runs at session start</td></tr>
+              <tr><th scope="row">Decision log per change</th>
+                <td class="y">One YAML file per spec: what it chose, over what, and why</td>
+                <td class="p">design.md has a Decisions section with rationale and alternatives, when a change needs one</td>
+                <td class="p">research.md records decision, rationale and alternatives for each open question</td>
+                <td class="n">Not described</td>
+                <td class="p">Rulings with reason and cost in each change's result file; optional ADRs</td>
+                <td class="y">CONTEXT.md locks decisions, and a discussion log keeps the options and the choice per phase</td>
+                <td class="p">Implementation decisions in the spec; ADRs only for trade-offs that are hard to reverse</td>
+                <td class="p">Approaches in the design doc; rulings made during the build go into the final message</td></tr>
+              <tr><th scope="row">Agents working in parallel</th>
+                <td class="y">A worktree per spec, ids from the date plus random hex, and deliver-series builds groups that share no file at the same time</td>
+                <td class="p">Not described for tasks; worktrees are covered for Stores (beta)</td>
+                <td class="p">Tasks marked for parallel execution. Numbering counts by default, timestamps are optional; worktrees through community extensions</td>
+                <td class="y">Run all Tasks runs independent tasks at once; CLI sub-agents run in parallel</td>
+                <td class="y">ORCHESTRATE runs independent items in their own worktrees, with a merger</td>
+                <td class="y">Plans run in parallel waves, each in its own worktree by default</td>
+                <td class="y">implement-spec gives each ticket its own implementer, worktree and branch</td>
+                <td class="p">Worktrees, and parallel agents for independent problems; implementation tasks run one at a time</td></tr>
+              <tr><th scope="row">Living spec or change record</th>
+                <td>Change record: a done spec is never updated. There is no living behaviour spec</td>
+                <td>Both: deltas (added, modified, removed) merge into living specs, then the change is archived</td>
+                <td>Your choice: four documented models, from a living spec to immutable history</td>
+                <td>Living: specs are refined as the project evolves</td>
+                <td>Change record: specs and tickets stay as written; the project context is kept current</td>
+                <td>Both: plans and verifications per phase; project, requirements, roadmap and state kept current</td>
+                <td>Change record: the spec is an issue in your tracker; glossary and ADRs stay current</td>
+                <td>Change record: a dated design doc and plan per piece of work</td></tr>
+              <tr><th scope="row">Spec format</th>
+                <td>YAML with a schema; facts cite file and line</td>
+                <td>Markdown requirements with WHEN/THEN scenarios</td>
+                <td>Markdown: user stories, Given/When/Then scenarios, numbered requirements</td>
+                <td>EARS requirements, design.md and tasks.md</td>
+                <td>Markdown spec or story with acceptance criteria</td>
+                <td>Markdown plans with YAML frontmatter</td>
+                <td>Markdown issue in your tracker, or local files</td>
+                <td>Markdown design doc and a checkbox plan</td></tr>
+              <tr><th scope="row">Agents and tools</th>
+                <td>Claude Code plugin, also installable in VS Code with Copilot (in preview there); Codex, Cursor and others through AGENTS.md and a git hook</td>
+                <td>30+ tools by its README, 45 in its support matrix</td>
+                <td>41 named agent integrations</td>
+                <td>Kiro IDE and CLI, a VS Code extension, editors that speak ACP</td>
+                <td>Tools with skills: Claude Code, Codex, Cursor, Copilot CLI and others</td>
+                <td>Claude Code, OpenCode, Codex, Copilot, Cursor, Windsurf and more</td>
+                <td>Claude Code, Codex, Copilot, Gemini CLI; others through npx skills</td>
+                <td>16 harnesses with install guides</td></tr>
+              <tr><th scope="row">Breadth</th>
+                <td>Nine skills and a commit gate, plus accept-spec, opt-in</td>
+                <td>13 skills, schemas, presets, Stores and Worksets (beta)</td>
+                <td>9 core commands, bundled bug and assess extensions, over 200 community extensions</td>
+                <td>Feature, bugfix and quick specs, plan mode, hooks, steering, MCP</td>
+                <td>Six specialist agents (analyst, PM, product owner, UX, architect, developer) and optional modules</td>
+                <td>About 70 commands, from a new project to milestones</td>
+                <td>27 skills: grilling, specs, tickets, TDD, review, triage</td>
+                <td>15 skills: brainstorming, plans, TDD, debugging, review</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="src">From each project's own documentation on 28 October 2026: <a href="https://github.com/github/spec-kit">github/spec-kit</a> and its spec-driven.md, <a href="https://github.com/bmad-code-org/BMAD-METHOD">bmad-code-org/BMAD-METHOD</a>, and <a href="https://github.com/open-gsd/gsd-core">open-gsd/gsd-core</a> with its docs/COMMANDS.md. "Not described" means their documentation doesn't say, not that the feature can't exist. Corrections are welcome as a GitHub issue.</p>
+        <p class="src">Read in each project's own documentation on 25 December 2026: <a href="https://openspec.dev/docs">OpenSpec</a> v2.4.2, <a href="https://github.com/github/spec-kit">Spec Kit</a> v1.5.1, <a href="https://kiro.dev/docs/">Kiro</a> IDE 1.7.76 and CLI 3.13.0, <a href="https://docs.bmad-method.org/">BMAD</a> v7.3.0, <a href="https://github.com/open-gsd/gsd-core">GSD</a> v1.25.0, <a href="https://github.com/mattpocock/skills">Matt Pocock's skills</a> plugin 1.3.2 and <a href="https://github.com/obra/superpowers">superpowers</a> v7.1.0. Green: a step does this by default. Amber: optional, partial, report only, or the builder checking its own work. Grey: "Not described" means the documentation doesn't say, not that it can't be done. Corrections are welcome as a GitHub issue.</p>
+
+        <h3>Use spec-first's checks with your method</h3>
+        <p>You don't have to switch methods to use these checks. Each one also works next to another method.</p>
+        <div class="lesson"><div class="k fix">Before the build</div><p>Give the review brief from spec-first's <code>AGENTS.md</code> to a fresh agent session, together with an OpenSpec change or a Spec Kit <code>plan.md</code>. It reads the code the plan rests on and answers BUILD, BUILD WITH CUTS or REFUSE. Its question about upgrade impact may not apply to your plan. To have every cited file and line checked too, write the claims into a YAML file with a top-level <code>facts:</code> key, each entry a <code>claim</code> and an <code>evidence</code> such as <code>src/api.ts:40-58</code>, and run <code>skills/review-spec/scripts/check-evidence.py</code> on it. The script only checks what you list: a file without <code>facts:</code> passes.</p></div>
+        <div class="lesson"><div class="k fix">After the build</div><p><code>accept-spec</code> has a fresh agent judge each of your plan's criteria as met, unmet or not applicable, with file and line. It is opt-in and still being measured against the builder's own check.</p></div>
+        <div class="lesson"><div class="k fix">At the commit</div><p>The git hook from <code>hooks/install-git-hook.py</code> runs your <code>verify:</code> stages before a commit lands. It needs a <code>.{project}/contexts/&lt;name&gt;/context.yaml</code> with those stages and <code>gate: git</code>, the hook installed in each clone, python3 with PyYAML, and a POSIX system. It gates only a commit whose message carries a spec-first id in parentheses, such as <code>(2026-12-25-7065)</code>, so an OpenSpec change name or a Spec Kit number alone goes through unchecked. Without python3, PyYAML or the hook's copy of the gate, the commit goes through with a notice, and <code>git commit --no-verify</code> skips it.</p></div>
 
         <h3>When to pick which</h3>
-        <p>Spec Kit, BMAD and GSD cover more ground: more agents, more roles, more process. Pick one of them if you want a broad framework from idea to plan, or, with GSD, an agent that runs a whole roadmap phase by phase.</p>
-        <p>spec-first is narrower and stricter. Pick it if the failures you see are wrong assumptions about existing code, specs that don't match what was built, and "done" that wasn't. It checks the spec against the code before the build and blocks the commit until your checks pass.</p>
+        <p>Each of the others does something spec-first doesn't, or does it better.</p>
+        <p><b>OpenSpec</b> keeps a living spec of how the system behaves today, updated change by change. spec-first has none.</p>
+        <p><b>Spec Kit</b> has the most integrations and extensions, and lets you choose how specs persist.</p>
+        <p><b>Kiro</b> runs the whole flow in one IDE, with EARS requirements and property-based tests derived from them.</p>
+        <p><b>BMAD</b> gives you named roles, from analyst to architect, and a dev agent that traces callers before it edits.</p>
+        <p><b>GSD</b> can run a roadmap phase by phase on its own, with verification and ship gates along the way.</p>
+        <p><b>Matt Pocock's skills</b> are best at the conversation: grilling walks the design tree with you, and the skills are small enough to adapt.</p>
+        <p><b>superpowers</b> holds the agent to test-driven development and reviews each task against the spec as it goes.</p>
+        <p><b>spec-first</b> is narrower. Pick it, or add its checks to your method, if the failures you see are wrong assumptions about existing code and commits that land while a check is red. It checks the spec against the code before the build and blocks a spec commit until your verify stages pass.</p>
         <p>Read the <a href="/field-report/">field report</a> for what 1,300 specs of this looked like in practice.</p>
       </div>
     </div>

@@ -29,5 +29,4 @@ verify:
 
 state:
   active: {}
-  planned:
-    2026-12-25-7065b: "Compare page: what your method checks, eight methods -> .spec-first/specs/planned/2026-12-25-7065b-compare-checks-framing.yaml"
+  planned: {}
