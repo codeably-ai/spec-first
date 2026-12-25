@@ -43,9 +43,8 @@ decisions:
   - key: "Gate, release and live lines leave done: at review (proven_live: or the gate), so the judge never meets a line it cannot check"
   - key: "A legacy line naming the gate or a live check: not_applicable, reason 'checked at the commit by the gate' or 'live'; the rest of a compound line is judged"
   - key: "Series: a builder stops before each spec's commit; the main thread accepts it, base the previous spec's commit in the group, and resumes the builder to fix or commit"
-  - key: "No opt-out: the operator asked for it in the flow; it costs a judge per spec (~80k tokens, ~2 min measured)"
+  - key: "Replaces apply-spec's self-check, no opt-out (operator); it costs a judge per spec (~80k tokens, ~2 min measured)"
   - key: "A mapping criterion ({when:, then:}) matches when the judge copies the mapping as written"
-  - key: "It replaces apply-spec's self-check rather than running beside it"
 
 steps:
   - id: characterise
