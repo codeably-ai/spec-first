@@ -5,7 +5,7 @@
   <img src="docs/assets/banner-light.svg" alt="Spec-first agentic development. Vibe coding is dead. Talk it through, the rest is guided. A spec moves through describe, create-spec, review-spec, apply-spec and deliver-spec, from a planned spec to a pull request." width="100%">
 </picture>
 
-### Your coding agent writes the code. This makes it write down why, too.
+### Your agent forgets, drifts and never writes down why.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Plugin version](https://img.shields.io/badge/plugin-2.9.2-blue.svg)
@@ -30,7 +30,7 @@
 
 ## What it is
 
-spec-first is a way of working with AI coding agents, and a Claude Code plugin that runs it. Before the agent writes any code, it writes a **spec**: what to build, which code it rests on, and when it's done. A second agent that never saw your conversation checks that spec against your code. Then the agent builds it on a branch of its own, and the commit only lands when your build and tests pass. Every choice it makes along the way goes into plain files in your repository.
+A coding agent forgets yesterday's work, makes its own calls about code it never read, and keeps no record of why ([the three problems](#why)). spec-first is a way of working with AI coding agents that answers all three, and a Claude Code plugin that runs it. Before the agent writes any code, it writes a **spec**: what to build, which code it rests on, and when it's done. A second agent that never saw your conversation checks that spec against your code. Then the agent builds it on a branch of its own, and the commit only lands when your build and tests pass. Every choice it makes along the way goes into plain files in your repository.
 
 | Checked before it's built | Built where it can't hurt | Only green lands |
 |---|---|---|
