@@ -45,4 +45,5 @@ evidence_roots:
 
 state:
   active: {}
-  planned: {}
+  planned:
+    2026-12-25-0787: "accept-spec: a fresh agent judges every done criterion with checked evidence -> .spec-first/specs/planned/2026-12-25-0787-acceptance-check-skill.yaml"
