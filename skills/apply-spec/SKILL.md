@@ -114,6 +114,8 @@ Move the spec from `specs/active/` to `specs/done/`.
 
 Go through every item in the spec's `done:` list. Confirm each one is satisfied. If any criterion is not met, address it before handing over.
 
+In the main thread, tell the user in one line that `/spec-first:accept-spec` can have a fresh agent judge every done criterion before the commit, if they want a second opinion. It is optional. A series builder goes straight on to its commit.
+
 Then stop: do not commit. Run `/spec-first:deliver-spec` — it runs the project's verify stages, commits, pushes and opens the pull request.
 
 ## Rules During Execution

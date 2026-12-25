@@ -21,7 +21,7 @@ If `gh auth status` fails, stop **before pushing** and tell the user: `gh` must 
 
 ## 2. Commit through the gate
 
-Stage the spec's work: code, tests, the spec now in `specs/done/`, `decisions/{id}.yaml`, the `done.md` line and the `context.yaml` state change. Note HEAD, then commit once, with a literal `-m`:
+Stage the spec's work: code, tests, the spec now in `specs/done/`, `decisions/{id}.yaml`, the acceptance account `runs/{id}-acceptance.yaml` if accept-spec ran, the `done.md` line and the `context.yaml` state change. Note HEAD, then commit once, with a literal `-m`:
 
 ```bash
 git add -A
@@ -66,7 +66,7 @@ gh pr create --base {default-branch} --head spec/{id} \
 Write the body from the spec, in this order:
 
 - **Goal**: the spec's `goal:`.
-- **Done**: each `done:` criterion with how it was confirmed.
+- **Done**: each `done:` criterion with how it was confirmed; if an acceptance account exists, the judge's verdict and evidence, and for an unmet verdict the judge's reason.
 - **Tests**: each `tests:` entry, and who ran the verify stages: the plugin's gate (the ledger line), the project's gate, or this skill by hand (with any skipped stage and why).
 - **Decisions**: one line per entry of `decisions/{id}.yaml` (chose / over).
 - **Upgrade impact**: the spec's `upgrade_impact:`, or "nothing an operator must change".

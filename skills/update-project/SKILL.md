@@ -18,7 +18,7 @@ For v1.x → v2.0 this performs a one-shot structural migration: the flat `conte
 
 ## How It Works
 
-The plugin's templates carry an inline methodology version (currently `2.9.2`). The user's `context.yaml` has a `methodology.version` field set during bootstrap. When these differ, this skill helps merge the changes.
+The plugin's templates carry an inline methodology version (currently `2.10.0`). The user's `context.yaml` has a `methodology.version` field set during bootstrap. When these differ, this skill helps merge the changes.
 
 ## Steps
 
@@ -36,23 +36,24 @@ If they match, tell the user they're up to date. Done.
 
 | From    | To     | Path                                                          |
 |---------|--------|---------------------------------------------------------------|
-| 0.0.0   | 2.9.2  | v1-to-v2 (treat as v1.0.0), the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 1.x.x   | 2.9.2  | v1-to-v2, the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.0.x   | 2.9.2  | 2.1.0 additions (3c) + additive merge (3b), 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.1.x   | 2.9.2  | 3d-3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.2.x   | 2.9.2  | 3e, 3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.3.x   | 2.9.2  | 3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.4.x   | 2.9.2  | 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.5.x   | 2.9.2  | 3h, 3i, then 3j, 3k, 3l |
-| 2.6.x   | 2.9.2  | 3i, then 3j, 3k, 3l                                                   |
-| 2.7.x   | 2.9.2  | 3j, then 3k, 3l                                                       |
-| 2.8.0   | 2.9.2  | 3k, then 3l                                                           |
-| 2.8.1   | 2.9.2  | 3l                                                                    |
-| 2.9.0   | 2.9.2  | additive/diff merge (no migration)                                    |
-| 2.9.1   | 2.9.2  | additive/diff merge (no migration)                                    |
+| 0.0.0   | 2.10.0 | v1-to-v2 (treat as v1.0.0), the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 1.x.x   | 2.10.0 | v1-to-v2, the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.0.x   | 2.10.0 | 2.1.0 additions (3c) + additive merge (3b), 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.1.x   | 2.10.0 | 3d-3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.2.x   | 2.10.0 | 3e, 3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.3.x   | 2.10.0 | 3f, 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.4.x   | 2.10.0 | 3g, 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.5.x   | 2.10.0 | 3h, 3i, then 3j, 3k, 3l, 3m |
+| 2.6.x   | 2.10.0 | 3i, then 3j, 3k, 3l, 3m |
+| 2.7.x   | 2.10.0 | 3j, then 3k, 3l, 3m |
+| 2.8.0   | 2.10.0 | 3k, then 3l, 3m |
+| 2.8.1   | 2.10.0 | 3l, 3m |
+| 2.9.0   | 2.10.0 | 3m |
+| 2.9.1   | 2.10.0 | 3m |
+| 2.9.2   | 2.10.0 | 3m |
 | 2.9.x   | 2.y.y  | additive/diff merge (no migration)                                    |
 
-For v1 → v2 run step 3a (the structural migration), step 3c (the 2.1.0 additions), 3d, 3e, 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.0.x run 3c, 3b, 3d, 3e, 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.1.x run 3d, 3e, 3f, 3b, 3g, 3h, 3i, 3j, 3k and 3l. For 2.2.x run 3e, 3f, 3b, 3g, 3h, 3i, 3j, 3k and 3l. For 2.3.x run 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.4.x run 3g, 3h, 3i, 3j, 3k and 3l. For 2.5.x run 3h, 3i, 3j, 3k and 3l. For 2.6.x run 3i, 3j, 3k and 3l. For 2.7.x run 3j, 3k and 3l. For 2.8.0 run 3k and 3l. For 2.8.1 run 3l. For later 2.x → 2.y skip to step 3b (additive merge). A path through 3g commits, runs the script, shows its report and commits before 3h; a path through 3l does the same for its script.
+For v1 → v2 run step 3a (the structural migration), step 3c (the 2.1.0 additions), 3d, 3e, 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.0.x run 3c, 3b, 3d, 3e, 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.1.x run 3d, 3e, 3f, 3b, 3g, 3h, 3i, 3j, 3k and 3l. For 2.2.x run 3e, 3f, 3b, 3g, 3h, 3i, 3j, 3k and 3l. For 2.3.x run 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.4.x run 3g, 3h, 3i, 3j, 3k and 3l. For 2.5.x run 3h, 3i, 3j, 3k and 3l. For 2.6.x run 3i, 3j, 3k and 3l. For 2.7.x run 3j, 3k and 3l. For 2.8.0 run 3k and 3l. For 2.8.1 run 3l. Every path to 2.10.0 ends with 3m. For later 2.x → 2.y skip to step 3b (additive merge). A path through 3g commits, runs the script, shows its report and commits before 3h; a path through 3l does the same for its script.
 
 ### 3a. v1 → v2 big-bang migration
 
@@ -145,6 +146,7 @@ For each methodology file, compare the user's version with the plugin's template
 | `spec.schema.json` | Schema fields and validation rules |
 | `context.schema.json` | Schema fields (`verify`, `evidence_roots`) |
 | `AGENTS.md` (or `CLAUDE.md` before 2.8.0) / `prompt.md` | Workflow steps, read order, rules |
+| `runs/acceptance.yaml` | New in 2.10.0: the acceptance account accept-spec writes; offer to copy it into `.{project}/runs/` |
 
 Present a summary of what's new or changed per file. Be specific: "New field `meta.workdir` added to context.yaml", not "context.yaml was updated".
 
@@ -221,7 +223,7 @@ From 2.7.0 the plugin ships a commit gate: a PreToolUse hook that, on every `git
 1. **Schemas.** Copy `templates/spec.schema.json` and `templates/context.schema.json` into `.{project}/` again. They declare `upgrade_impact`, `proven_live` and `gate`; the old copies refuse those keys.
 2. **Who owns the gate.** Ask whether the project already runs its own commit gate (a PreToolUse hook in `.claude/settings.json`, or another hook that runs the build and tests at commit). If it does, add `gate: project` at the top level of ONE `contexts/<name>/context.yaml`, so the plugin's hook steps aside and only one gate runs. Two contexts with different values block every spec commit. If it does not, nothing to add: the plugin's gate is the default.
 3. **The verify stages are the full proof.** With the plugin's gate, the stages are what runs at every spec commit and nothing else does. Check they cover build and tests; a project with none passes every commit with the notice "no verify stages declared".
-4. **Root instructions.** In `AGENTS.md` (or `CLAUDE.md` in a project that has not split yet), offer the new wording of steps 8 and 12 from `templates/prompt.md` (test what you changed while iterating; the full stages run once, at the spec commit), with the same before/after approval as 3c.2.
+4. **Root instructions.** In `AGENTS.md` (or `CLAUDE.md` in a project that has not split yet), offer the new wording of steps 8 and 13 (Deliver) from `templates/prompt.md` (test what you changed while iterating; the full stages run once, at the spec commit), with the same before/after approval as 3c.2.
 
 The gate needs `python3` and PyYAML (as review-spec does). Without PyYAML it lets spec commits through with a notice and deliver-spec runs the stages itself. Its ledger is `spec-first-gate.log` in the git common directory, so nothing new appears in `git status`.
 
@@ -254,6 +256,13 @@ Every spec used to add a line to `state.done` in a `context.yaml`, and two spec 
 4. Root `AGENTS.md` (or `CLAUDE.md`): offer item 1 of the read order and step 10 from `templates/prompt.md`, with the same before/after approval as 3c.2.
 
 Exit 1 means refused and nothing changed: show the reason. A branch that was cut before the migration and still adds a `state.done` line conflicts with the migrated base in `context.yaml`: move its line into `done.md` by hand.
+
+### 3m. 2.10.0: an optional fresh judge, and done lines the repository can show
+
+From 2.10.0, accept-spec is available: run by hand after apply-spec, a fresh agent judges every done criterion against the staged build, and deliver-spec commits its account (`runs/{id}-acceptance.yaml`) with the code when one exists. It is optional; without it the flow is unchanged. Nothing in the project is renamed or configured. Walk the operator through two offers, each with the before/after approval of 3c.2:
+
+1. **Root instructions.** In `AGENTS.md` (or `CLAUDE.md`), offer steps 12 (Accept, optional) and 13 (Deliver) and the acceptance brief from `templates/prompt.md`, and the review brief's new last sentence (a done line is checkable in the repository).
+2. **The account template.** Offer to copy `templates/runs/acceptance.yaml` into `.{project}/runs/`.
 
 ### 4. Ask approval
 

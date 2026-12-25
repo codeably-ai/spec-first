@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-2301a
+decisions:
+- category: Tooling
+  chose: 'Characterise per flow path: was (c0c7) and is (this spec)'
+  over: changing the flow text without a table
+  reason: |
+    path | was (c0c7) | is
+    single spec | apply-spec step 9 runs accept-spec in place of the builder's own check | the builder checks its done list; one line in the main thread offers accept-spec
+    series builder | stops before each commit; the main thread judges and resumes it | commits itself as in 2.9.2; no judge unless one is run by hand
+    by hand (AGENTS.md, prompt.md) | step 12 Accept part of the flow, apply-spec runs steps 4 to 12 | step 12 Accept (optional), apply-spec runs steps 4 to 11
+    check did not run | delivery stops | reported; the spec can be delivered without an account
+    no account | deliver-spec stops | deliver-spec commits as in 2.9.2
+    unmet | one fix and a new judge, still unmet: partly delivered, draft PR, Not delivered section | reported with the judge's reason; the user decides fix and re-judge or go on; the PR lists the unmet verdict with its reason
+- category: Scope
+  chose: accept-spec is optional, offered by apply-spec in one line
+  over: accept-spec as a mandatory step, and a second verifier agent per unmet verdict to filter false alarms
+  reason: 'decider: operator (2026-12-25). The base flow has to work every time; a false alarm costs more than a missed gap, which review and the gate still narrow. A verifier per unmet would stack another agent on a noisy check. Measured: round 3 kept 3 real gaps and raised 1 false alarm (b471b) on 30 specs.'
+- category: TradeOff
+  chose: An unmet verdict is a finding the user acts on; no draft or partly delivered automation, and the PR lists it with the judge's reason
+  over: recording the user's call in decisions/{id}.yaml
+  reason: The user has read the verdict before delivering; a record of the call would be new state only the PR body reads. The account stays the judge's, unedited.

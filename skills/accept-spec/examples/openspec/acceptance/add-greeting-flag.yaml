@@ -1,0 +1,16 @@
+plan: "openspec/changes/add-greeting-flag"
+criteria_source:
+  - "Scenario: Default greeting"
+  - "Scenario: Shouted greeting"
+  - "Scenario: No name given"
+criteria:
+  - criterion: "Scenario: Default greeting"
+    verdict: met
+    evidence: "src/greet.py:6-8; src/greet.py:11-16; tests/test_greet.py:10-11; observed: python3 -B -m unittest discover -s tests -v, test_default_greeting ok, 2026-12-25; observed: python3 -B src/greet.py Ada printed 'Hello, Ada.', 2026-12-25"
+  - criterion: "Scenario: Shouted greeting"
+    verdict: met
+    evidence: "src/greet.py:6-8; src/greet.py:14-16; tests/test_greet.py:13-14; observed: python3 -B -m unittest discover -s tests -v, test_shouted_greeting ok, 2026-12-25; observed: python3 -B src/greet.py Ada --shout printed 'HELLO, ADA!', 2026-12-25"
+  - criterion: "Scenario: No name given"
+    verdict: unmet
+    evidence: "src/greet.py:6; src/greet.py:13; observed: python3 -B src/greet.py printed 'Hello, world.', 2026-12-25"
+    reason: "The code defaults the name to world, but no test covers running greet without a name, so the scenario is not proven."

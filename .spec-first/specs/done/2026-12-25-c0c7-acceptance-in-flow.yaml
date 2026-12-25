@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-25-c0c7
+goal: "accept-spec becomes the step between apply-spec and deliver-spec, reads every done key a spec uses, and review-spec refuses done lines that only a gate, a release or a live check can show."
+
+applies_to: "default"
+
+requires: [2026-12-25-0787]
+
+facts:
+  - claim: "accept-spec is opt-in and run by hand, before the commit; its brief says not_applicable only 'cannot apply to this change'."
+    evidence: "skills/accept-spec/SKILL.md:12, :51"
+  - claim: "check-account.py reads a spec's criteria from done: only and reports 'has no done: criteria' otherwise."
+    evidence: "skills/accept-spec/scripts/check-account.py:99, :110"
+  - claim: "apply-spec step 9 has the builder confirm its own done list, then hands to deliver-spec."
+    evidence: "skills/apply-spec/SKILL.md:113-117"
+  - claim: "deliver-spec runs once apply-spec verified the criteria; its PR body lists each done criterion with how it was confirmed."
+    evidence: "skills/deliver-spec/SKILL.md:9, :69"
+  - claim: "In a series, background builders run apply-spec and commit themselves; only the main thread holds the Agent tool."
+    evidence: "skills/deliver-series/SKILL.md:9, :55-59"
+  - claim: "The review brief does not ask whether a done line can be checked in the repository; create-spec only asks that criteria be verifiable."
+    evidence: "skills/review-spec/SKILL.md:31; skills/create-spec/SKILL.md:88"
+  - claim: "The workflow for other agents names review and deliver but no acceptance step, in two copies of one brief."
+    evidence: "templates/prompt.md:49-58, :64; AGENTS.md:49-58, :64"
+  - claim: "README lists accept-spec as opt-in, being measured; spec-first-workflow's core loop and step 12 name no acceptance step."
+    evidence: "README.md:244; skills/spec-first-workflow/SKILL.md:14, :86"
+  - claim: "accept-spec says a spec's criteria are its done: list; its exit 3 says the check did not run; still unmet ends in a draft PR deliver-spec does not open."
+    evidence: "skills/accept-spec/SKILL.md:18, :65, :71; skills/deliver-spec/SKILL.md:24, :62"
+  - claim: "A series group builds its specs in a row, each committed before the next."
+    evidence: "skills/deliver-series/SKILL.md:35, :55, :65"
+  - claim: "update-project offers new AGENTS.md wording per release in a section of its own, and its table already targets the unreleased 2.10.0."
+    evidence: "skills/update-project/SKILL.md:21, :39-53, :226"
+  - claim: "observed: on 30 shipped codeably specs a fresh judge found 4 with a gap the builder's self-check passed (1 bug, 3 planned tests or parts missing), 1 false alarm in 5; 9 of 30 specs keep criteria under done_when: or definition_of_done:; 9 criteria were gate, live or release lines no judge can check before the commit, 2026-12-25"
+    evidence: "observed: acc-eval round 2, judges plus a verifier per unmet and the codeably gate ledger, 2026-12-25"
+
+assumptions: []
+
+scope:
+  in: "accept-spec as a flow step in apply-spec, deliver-spec, deliver-series, spec-first-workflow, prompt.md and AGENTS.md; done_when:/definition_of_done: in the script; the n/a rule; the review brief and create-spec; update-project 3m; README; inside the unreleased 2.10.0"
+  out: "Reading a gate ledger inside the judge: the gate runs at the commit, after acceptance, and deliver-spec reads its verdict. The two legacy keys in spec.schema.json: read, not written. The website: after release."
+
+decisions:
+  - key: "After apply, before the commit: acceptance needs the built code, and the gate needs the commit, so the gate's verdict stays deliver-spec's"
+  - key: "Gate, release and live lines leave done: at review (proven_live: or the gate), so the judge never meets a line it cannot check"
+  - key: "A legacy line naming the gate or a live check: not_applicable, reason 'checked at the commit by the gate' or 'live'; the rest of a compound line is judged"
+  - key: "Series: a builder stops before each spec's commit; the main thread accepts it, base the previous spec's commit in the group, and resumes the builder to fix or commit"
+  - key: "Replaces apply-spec's self-check, no opt-out (operator); it costs a judge per spec (~80k tokens, ~2 min measured)"
+  - key: "A mapping criterion ({when:, then:}) matches when the judge copies the mapping as written"
+
+steps:
+  - id: characterise
+    action: "Before the brief changes: round 2's 60 verdicts on 30 codeably specs are the was column; after, rerun the same 30; decisions/2026-12-25-c0c7.yaml gets one row per criterion, was and is verdict, a reason per change"
+  - id: script
+    action: "check-account.py: criteria from done:, else done_when:, else definition_of_done: (old specs only); the problem names the keys; a mapping item compares as a mapping; templates/runs/acceptance.yaml :13 names the keys"
+  - id: skill
+    action: "accept-spec: drop opt-in; :18 names the keys; the base is a given commit (previous spec in a series group, else the merge-base); `git add -A`, judge reads `git diff --cached {base}`; brief: n/a only for gate, release, deploy or live lines, the rest of a compound line judged, a mapping copied as a mapping"
+  - id: flow
+    action: "apply-spec step 9 runs accept-spec; as a series builder it stops before commit and reports. deliver-spec stages the account, stops on 'did not run', draft path on still unmet, Done from the account. deliver-series :55/:59/:65: builder stops per spec, main thread accepts, SendMessage resumes it to fix (new judge) or commit; still unmet: commit with done.md 'partly delivered:', series PR --draft with Not delivered per spec"
+  - id: docs
+    action: "spec-first-workflow :14/:86, prompt.md, AGENTS.md: the step and the judge brief; review brief (3 copies) and create-spec: a done line is checkable in the repository once built, gate/release/deploy/live to proven_live:, a deferred part to scope.out"
+  - id: release
+    action: "update-project 3m: offer the new steps and brief, approval as 3c.2, in all 15 table rows, 2.9.x included; README :244 and marketplace.json :18 drop opt-in, README gives the measured result"
+
+upgrade_impact: "A changed default, argued: every delivery now runs a judge, may take a fix round and can end in a draft PR; nothing to configure; update-project 3m offers the AGENTS.md wording; old done keys read as before"
+
+proven_live: "unittest proves the script on all three keys; the 30-spec rerun shows the sharpened brief's verdicts; only a live apply-to-deliver run shows the step in the flow"
+
+tests:
+  - "SpecSource_DoneWhenOrDefinitionOfDone_ReadsThem"
+  - "SpecSource_NoDoneKey_NamesTheKeysLookedFor"
+  - "SpecSource_DoneBeforeDoneWhen_ReadsDone"
+  - "CheckAccount_LegacyMappingCriterionCopied_Matches"
+
+done:
+  - "check-account.py judges a spec whose criteria are under done_when: or definition_of_done:, and its tests prove it"
+  - "apply-spec step 9, deliver-spec, deliver-series, spec-first-workflow, prompt.md and AGENTS.md run accept-spec between build and commit, and update-project offers it"
+  - "accept-spec's brief limits not_applicable to gate, release, deploy and live lines"
+  - "The review brief, in all three copies, and create-spec refuse a done line the repository cannot show"
+  - "decisions/2026-12-25-c0c7.yaml holds a row per rerun criterion with was and is verdict and a reason for each change"

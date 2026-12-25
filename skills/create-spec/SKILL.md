@@ -85,7 +85,7 @@ done:
 - **Say it once** — do not restate the goal inside `scope:`, do not tell a future reader what not to conclude, and do not note that an existing rule still stands. What is out of scope is named, not argued.
 - **Facts come from the code** — every fact cites a file (and lines) you opened; what you did not open is an assumption. Evidence that is not a file — a log, a scan, a conversation — starts with `observed:` and carries its date. In a project with no code yet, `facts: []` is the honest statement.
 - **Steps are imperative** — "Create X", "Add Y", "Modify Z". Not "we should consider".
-- **Done criteria are verifiable** — someone can check each item as true/false.
+- **Done criteria are verifiable in the repository** — someone can check each item as true/false against the built change. What only the commit gate, a full-suite run, a release, a deploy or a live check can show goes to `proven_live:` (the gate checks itself); a part left to a later spec goes to `scope.out`. Criteria live under `done:`; `done_when:` and `definition_of_done:` are read on old specs only.
 - **Decisions capture the non-obvious** — don't log that you used the project's language. Log why you chose pattern A over pattern B. Decisions are written as separate YAML files under `decisions/<spec-id>.yaml` during execution; the `decisions:` array in the spec captures decisions that were already made WHEN WRITING THE SPEC.
 - **`applies_to:` is free text** — no enum, no validation. Match the project's existing context names so readers can grep `contexts/<name>/` and find the relevant stack.
 - **Tests use AAA naming** — `Method_Scenario_Expected`.

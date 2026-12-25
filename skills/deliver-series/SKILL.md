@@ -56,7 +56,7 @@ Spawn one background subagent per group. It has no conversation history, so put 
 - after each commit, read the gate's ledger line for that spec (deliver-spec step 3). No line means the gate never ran on that commit: run the verify stages by hand and say so;
 - the gates of all builders share one machine. A timing-bound test that fails under that load and passes alone is re-run once and named in the report, not hidden;
 - no push, no pull request, no merge;
-- report: each spec's commit sha, its ledger line, what is proven only by tests, and anything left open.
+- report: each spec's commit sha, its ledger line, its acceptance verdicts when an account exists, what is proven only by tests, and anything left open.
 
 Wait for every builder's notification. Do not predict a result that has not arrived.
 
@@ -112,7 +112,7 @@ Write the body in plain language for the person who deploys it:
 - one line saying which series and specs it contains;
 - **Upgrade impact**: what an operator must change, or "Deploying this needs no infrastructure change", followed by each opt-in;
 - **What changed**: per spec or group, what is different for a user and why, in a sentence or two each;
-- **Verification**: that every spec commit passed the gate, and the results on the merged tree (test counts per suite, build);
+- **Verification**: that every spec commit passed the gate, each spec's acceptance verdicts when an account exists, and the results on the merged tree (test counts per suite, build);
 - **Not proven live**: each `proven_live` item, everything only tests prove;
 - **Open**: anything found and not fixed, with the spec that will fix it.
 

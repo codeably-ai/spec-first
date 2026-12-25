@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-25-2301a
+goal: "accept-spec becomes optional: apply-spec checks its own done list again and offers the judge, deliver-spec and deliver-series run without an account, and an unmet verdict is the user's call."
+
+applies_to: "default"
+
+requires: [2026-12-25-c0c7]
+
+facts:
+  - claim: "apply-spec step 9 runs accept-spec in place of the builder's own check, and a series builder stops before its commit for the judge."
+    evidence: "skills/apply-spec/SKILL.md:113-119"
+  - claim: "accept-spec calls itself the step between apply-spec and deliver-spec; exit 3 stops delivery; still unmet after one fix ships as a draft marked partly delivered."
+    evidence: "skills/accept-spec/SKILL.md:3, :12, :36, :66, :68-72"
+  - claim: "deliver-spec stops without an account, stages it, opens a draft on partly delivered, and takes Done from the account."
+    evidence: "skills/deliver-spec/SKILL.md:9, :24, :66, :71"
+  - claim: "deliver-series has builders stop per spec, the main thread accept and resume them, requires the account per commit, and drafts the series PR on partly delivered."
+    evidence: "skills/deliver-series/SKILL.md:55, :59, :63, :67, :117-118"
+  - claim: "The workflow, prompt.md and AGENTS.md put Accept in the loop as step 12, run by apply-spec, and apply-spec runs steps 4 to 12."
+    evidence: "skills/spec-first-workflow/SKILL.md:14, :86; templates/prompt.md:51, :58; AGENTS.md:51, :58"
+  - claim: "update-project 3m says apply-spec runs accept-spec and offers step 12; README and marketplace.json say it runs before the commit."
+    evidence: "skills/update-project/SKILL.md:260-265; README.md:79, :243-244; .claude-plugin/marketplace.json:18"
+  - claim: "observed: on the same 30 shipped specs the sharpened judge kept 3 real gaps and raised 1 false alarm (b471b, a case scope.out excludes); the operator rated false alarms worse than none and chose optional, 2026-12-25"
+    evidence: "observed: acc-eval round 3 and the operator in conversation, 2026-12-25"
+
+assumptions: []
+
+scope:
+  in: "the flow text of apply-spec, accept-spec, deliver-spec, deliver-series, spec-first-workflow, prompt.md, AGENTS.md, update-project 3m, README and marketplace.json, inside the unreleased 2.10.0"
+  out: "check-account.py, the acceptance brief and the review rule stay as c0c7 left them. The website: 2026-12-25-2301b."
+
+decisions:
+  - key: "Optional, offered in one line by apply-spec (operator): a false alarm costs more than a missed gap the gate and review still cover"
+  - key: "No draft or partly delivered automation: the user reads an unmet verdict and decides fix and re-judge, or go on; the PR lists each unmet verdict with the judge's reason, and nothing else records the call"
+  - key: "The offer is made in the main thread only; a series builder commits as in 2.9.2, and a series runs no judge unless one is run by hand"
+  - key: "Characterise: every flow path returns to its 2.9.2 behaviour when accept-spec is not run; the was/is per path goes in decisions"
+
+steps:
+  - id: characterise
+    action: "decisions/2026-12-25-2301a.yaml: one row per path (single spec, series builder, by hand, check did not run, unmet) with was (c0c7) and is"
+  - id: apply
+    action: "apply-spec step 9: the builder confirms every done item again; in the main thread one line offers accept-spec for a second opinion; a series builder goes on to its commit; drop the series-builder stop"
+  - id: accept
+    action: "accept-spec: description and :12 say optional, run by hand after apply-spec; exit 3 reports 'did not run' without stopping delivery; drop the series-group base clause at :36; step 5 :71-72 unmet: report, the user decides fix (new judge) or go on; drop the draft line"
+  - id: deliver
+    action: "deliver-spec: precondition back to apply-spec; stage the account if one exists; Done: how each criterion was confirmed, with the judge's verdict and an unmet one's reason when an account exists; drop the draft paragraph. deliver-series: :55 builders commit themselves, :63 and :67-account and :118 go, :59 and :117 'acceptance verdicts, when an account exists'"
+  - id: docs
+    action: "workflow :14/:86, prompt.md and AGENTS.md :51/:58: Accept (optional), offered by apply-spec, an unmet verdict the user's call, no draft; apply-spec runs steps 4 to 11; update-project 3m retitled and reworded as optional; README :79/:243-244 and marketplace.json say optional and name the false alarm"
+
+upgrade_impact: "nothing: without accept-spec every path is the 2.9.2 flow; the judge runs only when asked"
+
+proven_live: "the existing unittests still pass; the text change shows only in a live apply-to-deliver run"
+
+tests: []
+
+done:
+  - "apply-spec step 9 has the builder confirm its own done list and offers accept-spec in one line in the main thread; no file under skills/ or templates/, nor AGENTS.md or README.md, stops, drafts or refuses delivery for a missing account or an unmet verdict, or says partly delivered or Not delivered"
+  - "accept-spec, the workflow, prompt.md, AGENTS.md, update-project 3m, README and marketplace.json call accept-spec optional"
+  - "deliver-spec stages an account and shows its verdicts only when one exists"
+  - "decisions/2026-12-25-2301a.yaml holds a row per flow path with was and is"

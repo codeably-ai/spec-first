@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-c0c7
+decisions:
+- category: Tooling
+  chose: 'Characterise the judge first: was and is verdict per criterion on 30 shipped codeably specs'
+  over: changing the brief without a baseline
+  reason: |
+    The same 30 shipped codeably specs (2026-11-30..2026-12-21, one per merged PR) judged with the round-2 brief (was) and the brief this spec ships (is); every unmet re-verified by a second fresh agent.
+    was: 44 met, 9 not_applicable, 7 unmet. is: 51 met, 4 not_applicable, 5 unmet. Kept: 610a (real bug), d153d, a033. Lost: ebf3b. False alarms: was 1 of 5 verified (4b12), is 1 of 4 (b471b). Gate-only unmet and not_applicable gone except four live or release lines and one gate line.
+
+    spec | criterion | was -> is | why (when changed)
+    2026-12-21-4b12 | With dialogue.dashboard_url empty and one origin in the env, PoC sign- | unmet -> met | round 2 false alarm (verified FALSE): resolver plus ratchet prove every reader
+    2026-12-21-4b12 | Affected classes green; spec gate green; upgrading.md line under Unrel | unmet -> met | gate part now left to the gate; the rest is checked
+    2026-12-17-b7c1 | Tests green; full gate green at the spec commit | unmet -> met | gate part now left to the gate; tests now run (dependencies installed)
+    2026-12-11-a033 | No text in the main repo or the skills catalog asks for a whole-draft  | unmet -> unmet
+    2026-12-11-a033 | Skills PR open with a feat: title; spec gate green. | not_applicable -> unmet | a skills PR in another repository is no gate, release, deploy or live line, so it is unmet now; such a line belongs out of done: (review rule)
+    2026-12-10-8f86 | The detail page of a PoC without an address says it is not published o | met -> met
+    2026-12-10-8f86 | A chat left before its PoC exists is on the PoC list for its author an | met -> met
+    2026-12-10-8f86 | The Publish popover shows no stages, names the PoC on its button, and  | met -> met
+    2026-12-10-0e50d | A live security-scan (claude -p) over a local source checkout ends gre | not_applicable -> not_applicable
+    2026-12-10-0e50d | Tests above pass; spec gate green. | met -> met
+    2026-12-10-1df7 | A drafting PoC never woken: the workspace's wake queues no run and the | met -> met
+    2026-12-10-1df7 | The workspace shows the spinner, never 'asleep', until the seed's wake | met -> met
+    2026-12-10-1df7 | A failed preview in the workspace shows the iframe once a later wake b | met -> met
+    2026-12-10-0bcea | Tests green; full gate green at the spec commit | met -> met
+    2026-12-10-0bcea | Live, after the 1.1.0 dev image: a wake from sleep shows the built PoC | not_applicable -> not_applicable
+    2026-12-09-cfec | Test green; full gate green at the spec commit | met -> met
+    2026-12-09-06d8 | Backend and dashboard tests above green; full gate green at the spec c | met -> met
+    2026-12-06-d153d | In Slack and Teams, 'what's open in my-project' lists tickets and 'let | unmet -> unmet
+    2026-12-06-d153d | No intent parser, chat regex command or Slack modal remains; /spec sta | met -> met
+    2026-12-06-d153d | Backend tests and harness presets green | not_applicable -> not_applicable
+    2026-12-07-ccdf | SeriesLayoutGitTests, SpecDoneRecordGitTests, SeriesWriteRollbackGitTe | met -> met
+    2026-12-07-ccdf | Full backend suite green through the spec gate | not_applicable -> not_applicable
+    2026-12-07-b471b | No outcome in the table that has an ending leaves talk answering 'stil | met -> unmet | new false alarm (verified FALSE): the judge claimed a case scope.out names
+    2026-12-07-b471b | DesignTurnGoldenPinTests green unregenerated; affected test classes gr | met -> met
+    2026-12-07-0861 | A series-opened conversation is listed under From tickets, a person's  | met -> met
+    2026-12-07-0861 | The bar is resizable and keeps its width across reloads | met -> met
+    2026-12-07-0861 | Build, full suite and dashboard tests green | not_applicable -> met | compound line: build and targeted suites judged, full suite left to the gate
+    2026-12-07-023da | An agent-surface user prompt says, in its reply section, which languag | met -> met
+    2026-12-07-023da | No 'delivered verbatim to the chat thread' on an agent's turn; a perso | met -> met
+    2026-12-07-023da | Affected test classes green; spec gate green | met -> met
+    2026-12-06-9801b | Dashboard golden pins green with the new catalog pin | met -> met
+    2026-12-06-9801b | An agent-surface turn offers its draft in words and leaves the decisio | met -> met
+    2026-12-06-9801b | Affected test classes green; spec gate green | met -> met
+    2026-12-06-6e96b | Settings open on the Overview with cards, wires, collapse and the atte | met -> met
+    2026-12-06-610a | Two configuration loads of an unchanged store raise no Changed after t | met -> met
+    2026-12-06-610a | A dashboard tab issues at most one findings read at a time | unmet -> unmet
+    2026-12-06-610a | Backend build, the touched test classes and the dashboard tests are gr | met -> met
+    2026-12-02-b4ac | given: the probe recorded the auth finding and the token handler then  | met -> met
+    2026-12-02-b4ac | given: a full-scope dashboard showing the degraded banner, when: the s | met -> met
+    2026-12-02-b4ac | given: the hub drops during a server restart, when: it connects again, | met -> met
+    2026-12-02-b4ac | dotnet build, the full suite, the dashboard tests and the spec gate ar | not_applicable -> met | compound line: build judged, full suite and gate left to the gate
+    2026-12-02-2558 | given: no CODEABLY_SKILLS_REPOSITORY_URL override, when: the release U | met -> met
+    2026-12-02-2558 | given: skills.source default and skills.version v5.50.0, when: the con | met -> met
+    2026-12-02-2558 | given: a fact citing codeably-skills:skills/x/SKILL.md:4, when: the re | met -> met
+    2026-12-02-2558 | git grep 'agentsmith-skills-' over src/ and docs/ hits only SkillsConf | met -> met
+    2026-12-02-2558 | dotnet build, the full suite, the dashboard tests and the spec gate ar | not_applicable -> met | compound line: build judged, full suite and gate left to the gate
+    2026-12-02-29a3b | Affected test classes green, pnpm build and backend build green; full  | met -> met
+    2026-12-02-ab71d | A main push publishes holgerleichsenring/codeably-server:latest and ag | met -> met
+    2026-12-02-ab71d | A release lists codeably-linux-x64 and agent-smith-linux-x64. | met -> met
+    2026-12-02-ab71d | dotnet build, the full suite and the spec gate are green. | not_applicable -> met | compound line: build judged, full suite and gate left to the gate
+    2026-12-02-8d8d | Affected dotnet and vitest classes green, pnpm build green; full gate  | met -> met
+    2026-12-02-d5ff | A PoC on a target without Argo CD, or with Argo CD refusing, deploys g | met -> met
+    2026-12-01-9351b | Two people work on one PoC, each sees only PoCs they own or co-make; l | met -> met
+    2026-12-01-2e9e | Both warnings and the reworded refusal are tested; docs build strictly | met -> met
+    2026-12-01-e317 | Affected vitest files and pnpm build green; full gate green at the spe | met -> met
+    2026-12-01-7adeb | A failed revision is retried from the detail page; affected tests and  | met -> met
+    2026-12-01-f674 | A deploy writes <deploy_root>/<poc>.yaml (root when empty) with header | met -> met
+    2026-12-01-ebf3b | On an Azure DevOps source repo with nothing set up in Azure DevOps, In | unmet -> met | missed (round 2 verified PARTIAL: Azure green check and build name untested); the judge counted code without a green-path test, twice, also with the sharpened compound sentence
+    2026-12-01-ebf3b | A build pending past the queue time whose timeline shows an open check | met -> met
+    2026-11-30-c7d6 | A target with no ingress, network, proxy or quota settings and a templ | met -> met
+- category: Architecture
+  chose: accept-spec runs after apply-spec and before the commit, as apply-spec step 9
+  over: before apply-spec, or after the commit
+  reason: The judge needs the built code and the gate needs the commit, so acceptance sits between them; the operator first placed it before apply, and agreed once the order was explained (2026-12-25).
+- category: Scope
+  chose: 'Gate, full-suite, release, deploy and live lines leave done: at review; the judge gives them not_applicable on old specs'
+  over: letting the judge read the gate ledger
+  reason: At acceptance no gate verdict exists yet for the commit; deliver-spec reads it after the commit. In round 2 nine criteria were such lines and two specs claimed a gate run the ledger never recorded.
+- category: Implementation
+  chose: not_applicable only for gate, full-suite, release, deploy or live lines; anything else not confirmable is unmet
+  over: the round-1 eval rule that let unreadable checks be not_applicable
+  reason: Round 1 missed one break because a render check became not_applicable.
+- category: Implementation
+  chose: A compound line is judged on its checkable part; only what nothing but the gate or a live run shows is left to them
+  over: judging a compound line unmet because its gate part cannot be seen
+  reason: Round 2 gave three compound lines a false unmet or not_applicable; round 3 judged them. The second clause was added after case 29 and did not change that verdict (see the table).
+- category: Implementation
+  chose: check-account reads done:, else done_when:, else definition_of_done:; a mapping criterion compares as a sorted mapping
+  over: 'refusing specs without done:'
+  reason: 9 of 30 measured specs keep criteria under the older keys; the codeably project holds 146 mapping criteria.
+- category: Architecture
+  chose: In a series the builder stops before each commit; the main thread runs accept-spec and resumes it by SendMessage
+  over: the builder running accept-spec itself
+  reason: Only the main thread holds the Agent tool, and a judge must be a fresh agent.
+- category: TradeOff
+  chose: No opt-out
+  over: keeping accept-spec opt-in
+  reason: Operator 2026-12-25 asked for it in the flow after the measurement; cost about 80k tokens and 1-2 minutes per spec.
+- category: Scope
+  chose: Keep the brief as measured; the scope.out false alarm (case 12) stays an open point
+  over: adding a sentence that reads criteria within scope.out
+  reason: Such a sentence could also turn case 03, a done line that contradicts scope.out, into met; the review rule now keeps those lines out of done:.
