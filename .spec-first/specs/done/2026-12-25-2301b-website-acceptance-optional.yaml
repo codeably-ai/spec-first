@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../../templates/spec.schema.json
+spec: 2026-12-25-2301b
+goal: "The website calls accept-spec optional, run after apply-spec when you want a second opinion, and names its measured false alarm beside the gaps it found."
+
+applies_to: "website"
+
+requires: [2026-12-25-89ec, 2026-12-25-2301a]
+
+facts:
+  - claim: "The compare page says a fresh agent judges each criterion before every commit (class y) and that apply-spec runs accept-spec before every commit."
+    evidence: "website/src/compare.njk:32-33, :112"
+  - claim: "The home skills table and llms.txt say accept-spec judges every done criterion before the commit."
+    evidence: "website/src/index.njk:458; website/src/llms.txt.njk:30"
+  - claim: "observed: spec 2026-12-25-2301a (PR #33) makes accept-spec optional, offered by apply-spec; on 30 shipped specs it found 4 gaps (1 bug) and raised 1 false alarm, 2026-12-25"
+    evidence: "observed: spec/2026-12-25-0787 and acc-eval round 3, 2026-12-25"
+
+assumptions:
+  - claim: "PR #34 merges after PR #33."
+    check: "merge order stated in both PR bodies"
+
+scope:
+  in: "compare.njk :33 and :112, index.njk :458, llms.txt.njk :30"
+  out: "the ten-skill count stays; the workflow picture"
+
+decisions:
+  - key: "The compare cell goes back to p: the builder checks its own done list and the gate runs the stages; an independent judge exists but is optional"
+
+steps:
+  - id: wording
+    action: "compare.njk :33 class p, builder's own check plus gate, accept-spec optional; :112 run it when you want, the 30-spec result with its false alarm; index.njk :458 and llms.txt :30 'optional'"
+
+upgrade_impact: "nothing"
+
+proven_live: "the website build proves the page renders; only a reader shows it reads right"
+
+tests:
+  - "website build (npm run build) green"
+
+done:
+  - "No page under website/src says accept-spec runs before every commit or is run by apply-spec; compare.njk, index.njk and llms.txt call it optional, and compare.njk names the false alarm"

@@ -6,22 +6,39 @@ description: "Spec-first agentic development is specification-driven development
 <header class="hero hero-ide" id="top">
   <div class="wrap">
     <div class="hero-text">
-      <p class="kicker">Spec-first agentic development</p>
-      <h1>Vibe coding is dead. <em>Talk it through, the rest is guided.</em></h1>
-      <div class="hero-split">
-        <p class="lede">Describe the feature in your own words. Four commands write the spec, check it against your code, build it in its own worktree and deliver it through your checks. Run several side by side and get back verified pull requests.</p>
-        <div>
-          <div class="hero-row2">
-            <div class="cmd">
-              <code id="cmd1"><span>/plugin marketplace add</span> codeably-ai/spec-first</code>
-              <button class="copy" type="button" data-copy="cmd1">Copy</button>
-            </div>
-            <a class="btn btn-ink" href="#install">Install</a>
-          </div>
-          <div class="facts"><span>MIT licensed</span><span>Plain YAML and Markdown in your repo</span><span>Claude Code plugin, or any agent</span></div>
+      <p class="label">Vibe coding is dead · talk it through, the rest is guided</p>
+      <h1>Your agent forgets, drifts and <em>never writes down why.</em></h1>
+      <p class="lede">spec-first makes it write a spec first, has a fresh agent check that spec against your code, and lets the commit land only when your checks pass. Agents do the work. You decide, once, on the spec.</p>
+      <div class="hero-row2">
+        <div class="cmd">
+          <code id="cmd1"><span>/plugin marketplace add</span> codeably-ai/spec-first</code>
+          <button class="copy" type="button" data-copy="cmd1">Copy</button>
         </div>
+        <a class="btn btn-ink" href="#install">Install</a>
+      </div>
+      <div class="facts"><span>MIT licensed</span><span>Plain YAML and Markdown in your repo</span><span>Claude Code plugin, or any agent</span></div>
+    </div>
+
+    <div class="hero-block">
+      <p class="label">Three problems, three files</p>
+      <div class="problems">
+        <div class="problem"><h2>It forgets</h2><p>Every session starts cold. Yesterday's work and its reasons are gone.</p><p class="answer"><code>context.yaml</code> and <code>done.md</code> know what is active, next and done. Restart and it carries on.</p></div>
+        <div class="problem"><h2>It drifts</h2><p>Each session makes its own calls, and assumes things about code it never read.</p><p class="answer"><b>A spec, checked</b> against your code by an agent that never saw the chat, before anything is built.</p></div>
+        <div class="problem"><h2>Nobody kept the why</h2><p>The diff shows what changed. Why A beat B was said once, in a chat that is gone.</p><p class="answer"><code>decisions/</code> holds one file per spec: what it chose, over what, and why.</p></div>
       </div>
     </div>
+
+    <div class="hero-block">
+      <p class="label">Then four commands</p>
+      <div class="cmds">
+        <div><code>/spec-first:create-spec</code><p>Goal, the code it rests on, what done means. No code yet.</p></div>
+        <div class="cmd-review"><code>/spec-first:review-spec</code><p>Build, cut or refuse, each finding with file and line.</p></div>
+        <div><code>/spec-first:apply-spec</code><p>Built on its own branch, with tests and the decision file.</p></div>
+        <div class="cmd-deliver"><code>/spec-first:deliver-spec</code><p>Commits only when green, then opens the pull request.</p></div>
+      </div>
+    </div>
+
+    <p class="label hero-proof">An example session: a todo app, start to finish</p>
     <div class="hero-scene">
       <div class="ide-steps" role="group" aria-label="Steps of the example">
         <button type="button" data-step="0" aria-pressed="false"><b>1</b>Describe</button>
@@ -183,7 +200,7 @@ description: "Spec-first agentic development is specification-driven development
 
 <div class="strip" aria-label="What is in the box">
   <div class="wrap">
-    <span><b>9</b> skills</span><span><b>1</b> commit gate</span><span>a worktree per spec</span><span>ids minted offline, safe in parallel</span><span>Claude Code · Codex · Cursor · Copilot</span>
+    <span><b>10</b> skills</span><span><b>1</b> commit gate</span><span>a worktree per spec</span><span>ids minted offline, safe in parallel</span><span>Claude Code · Codex · Cursor · Copilot</span>
   </div>
 </div>
 
@@ -438,6 +455,7 @@ description: "Spec-first agentic development is specification-driven development
               <tr><td>create-spec</td><td>Writes the spec on its own branch and worktree</td></tr>
               <tr><td>review-spec</td><td>Evidence check, then a fresh reviewer's verdict</td></tr>
               <tr><td>apply-spec</td><td>Builds the spec up to its done criteria</td></tr>
+              <tr><td>accept-spec</td><td>Optional: a fresh agent judges every done criterion before the commit</td></tr>
               <tr><td>deliver-spec</td><td>Commits through the gate and opens the pull request</td></tr>
               <tr><td>deliver-series</td><td>Takes a whole series of specs to one pull request</td></tr>
               <tr><td>log-decision · update-project · bootstrap-project</td><td>Decisions, upgrades, setup</td></tr>
@@ -496,7 +514,7 @@ https://github.com/{{ site.githubRepo }}/tree/main/templates
       </div>
       <div class="reading body-grid">
         <a href="/field-report/"><span class="label">Field report</span><h3>1,300 specs and no hand-written code: what held up</h3><p>spec-first.dev · October 2026</p></a>
-        <a href="/compare/"><span class="label">Comparison</span><h3>spec-first, Spec Kit, BMAD and GSD</h3><p>spec-first.dev · October 2026</p></a>
+        <a href="/compare/"><span class="label">Comparison</span><h3>What your method checks, before and after the build</h3><p>spec-first.dev · December 2026</p></a>
         <a href="https://codingsoul.org/2026/04/11/the-why-never-gets-written-down/"><span class="label">Essay</span><h3>The Why Never Gets Written Down</h3><p>codingsoul.org · April 2026</p></a>
         <a href="https://codingsoul.org/2026/04/21/next-level-vibe-coding/"><span class="label">Essay</span><h3>Next Level Vibe Coding</h3><p>codingsoul.org · April 2026</p></a>
       </div>

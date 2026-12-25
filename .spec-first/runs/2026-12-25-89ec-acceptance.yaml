@@ -1,0 +1,6 @@
+plan: ".spec-first/specs/done/2026-12-25-89ec-compare-acceptance-wording.yaml"
+criteria_source: ".spec-first/specs/done/2026-12-25-89ec-compare-acceptance-wording.yaml"
+criteria:
+  - criterion: "No page under website/src calls accept-spec opt-in or being measured or counts nine skills, and the home skills table and llms.txt list accept-spec"
+    verdict: met
+    evidence: "website/src/compare.njk:33; website/src/compare.njk:96; website/src/compare.njk:112; website/src/index.njk:203; website/src/index.njk:458; website/src/llms.txt.njk:30; observed: grep -rniE 'opt-in|being measured|nine|9 skills' website/src found no such wording (only unrelated index.njk:300 and the section number index.njk:512), 2026-12-25; website/package.json observed: npm run build green, check-links and check-consent pass, 2026-12-25"

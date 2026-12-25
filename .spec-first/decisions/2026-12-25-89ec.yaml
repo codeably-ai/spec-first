@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-89ec
+decisions:
+  - category: Scope
+    chose: "The compare cell for the after-build check becomes y; the other-methods box keeps 'you run it yourself'"
+    over: "saying accept-spec runs before every commit everywhere"
+    reason: "Next to OpenSpec or Spec Kit no apply-spec runs it (review 2026-12-25)."
+  - category: Scope
+    chose: "index.njk 'Four skills' stays"
+    over: "five steps on the home page"
+    reason: "accept-spec runs inside apply-spec; the user still types four commands."
