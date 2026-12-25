@@ -29,4 +29,5 @@ verify:
 
 state:
   active: {}
-  planned: {}
+  planned:
+    2026-12-25-9d44: "home hero answers its headline -> .spec-first/specs/planned/2026-12-25-9d44-website-hero-answers.yaml"
