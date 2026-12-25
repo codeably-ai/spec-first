@@ -47,4 +47,5 @@ evidence_roots:
 
 state:
   active: {}
-  planned: {}
+  planned:
+    2026-12-25-c0c7: "accept-spec in the flow between apply and deliver -> .spec-first/specs/planned/2026-12-25-c0c7-acceptance-in-flow.yaml"
