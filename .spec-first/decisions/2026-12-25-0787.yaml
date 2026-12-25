@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../templates/decision.schema.json
+spec: 2026-12-25-0787
+
+decisions:
+  - category: Scope
+    chose: "Wiring deferred to a follow-up spec gated on the measurement: accept-spec ships standalone and opt-in, invoked by hand"
+    over: "The spec's wire and agents steps (apply-spec step 9, deliver-spec and deliver-series drafts, workflow step list, prompt.md, AGENTS.md)"
+    reason: "decider: operator (2026-12-25) — accept-spec must first prove it does better before it enters the mandatory flow. apply-spec, deliver-spec, deliver-series, spec-first-workflow, templates/prompt.md and AGENTS.md are untouched, so done criteria 3 and 4 stay unmet by this decision; the README marks the skill 'opt-in, being measured'. The follow-up spec wires it in once a measurement shows a fresh judge catches what the builder's self-check misses."
+  - category: Implementation
+    chose: "criteria_source as a string names a spec whose done: the script reads; as a list it is another method's confirmed outcomes"
+    over: "A separate kind: field"
+    reason: "decider: claude — the spec's step gives the two forms; the YAML type already tells them apart and leaves the account one field smaller."
+  - category: Implementation
+    chose: "check-account.py reuses check-evidence's Policy, check(), read(), meta_dir_of(), context_roots(), load_yaml() and git_toplevel(), loaded via importlib"
+    over: "A second evidence parser, or policy_for()"
+    reason: "decider: claude — one evidence rule, not two. policy_for() only finds a project from a spec under specs/ and refuses planned/ and active/ only, so the Policy is built here from context_roots with the account's own refused paths. A legacy phases layout maps to exit 2 (usage), keeping the exit set 0/1/2/3."
+  - category: Implementation
+    chose: "met counts a path as checked only when the script opened the file: not refused, its base a directory that exists, the file present"
+    over: "Any reference that check() lets through"
+    reason: "decider: claude — check() accepts host-shaped paths and qualifiers whose root is absent unchecked; neither proves anything a script read, which is what the spec's 'a path checked against the repo or an existing root' asks."
+  - category: Implementation
+    chose: "Evidence is required for met only; when any verdict carries evidence it must still pass check(); reason is required for every verdict other than met"
+    over: "Evidence required for every verdict"
+    reason: "decider: claude — an unmet criterion often has nothing to cite (the code is missing); its reason states the gap. Evidence that is given is never left unchecked."
+  - category: Implementation
+    chose: "A foreign criterion must be a verbatim substring of some file of the plan (the plan file, or any file under its directory, .git skipped); no whitespace normalisation"
+    over: "Line-exact matches or normalised text"
+    reason: "decider: claude — an OpenSpec scenario heading reads '#### Scenario: X'; the item 'Scenario: X' is the outcome without Markdown markup and still verbatim. Normalising would let a reworded item through."
+  - category: Implementation
+    chose: "For another method's plan the account's evidence roots are only --evidence-root overrides"
+    over: "Searching for a .{project} directory"
+    reason: "decider: claude — a foreign plan has no spec-first project to declare evidence_roots:; the CLI override covers the rare cross-repository citation."
+  - category: Tooling
+    chose: "No JSON schema for templates/runs/acceptance.yaml; a unittest pins the template's fields"
+    over: "A new acceptance.schema.json"
+    reason: "decider: claude — the spec names the template and the script, not a schema; the script is the account's validator, and the test keeps the template and script from drifting apart."
+  - category: Implementation
+    chose: "Test names are the spec's names with a test_ prefix (test_CheckAccount_AllMetWithResolvingEvidence_ExitsZero, …), plus tests for shape, the foreign plan, exit 3 and the committed OpenSpec example"
+    over: "Snake-case names"
+    reason: "decider: claude — a grep for the spec's test name finds the test; the example test keeps the committed account holding as the script changes."
+  - category: Implementation
+    chose: "The OpenSpec example was judged by a fresh general-purpose subagent spawned from the builder agent, in a scratch git repository (plan commit, then implementation commit as merge-base and head), and copied verbatim"
+    over: "Writing the account by hand as the expected shape"
+    reason: "decider: claude — the builder held the Agent tool, so a real judge ran with the skill's brief. It answered two met and one unmet ('No name given' is implemented but untested). Its first account wrote 'path:lines observed: …' without a ';'; check-account passed it because the observation is then read as path tokens and never dated. The judge fixed its own wording via SendMessage, verdicts unchanged. Tightening that grammar case is a follow-up (an 'observed:' inside a path segment), not this spec's."
+  - category: Implementation
+    chose: "Release 2.10.0: every version carrier, marketplace description '10 skills' with the opt-in judge named, update-project rows to 2.10.0 plus a 2.9.2 row, and a 3b row offering runs/acceptance.yaml"
+    over: "Changing only the version strings"
+    reason: "decider: claude — the marketplace text counted nine skills; a new template that projects may copy needs an update-project step (coding principles), and the additive merge is where new templates are offered."
+  - category: Implementation
+    chose: "templates/runs/.gitkeep removed"
+    over: "Keeping it beside acceptance.yaml"
+    reason: "decider: claude — the directory now holds a file and needs no placeholder."

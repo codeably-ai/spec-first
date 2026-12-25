@@ -4,6 +4,7 @@ One line per finished spec, newest first: `- {id}: {what shipped, in what area} 
 Search it for the area you touch; never read it front to back. Merged with merge=union (.gitattributes):
 add or replace your own line, never reorder the others.
 
+- 2026-12-25-0787: accept-spec, opt-in and standalone: a fresh agent judges every done criterion, check-account.py checks the account (templates/runs/acceptance.yaml), an OpenSpec example, acceptance-tests verify stage; wiring deferred; release 2.10.0 -> .spec-first/specs/done/2026-12-25-0787-acceptance-check-skill.yaml
 - 2026-12-02-c6ab: The visible name is codeably: README graphics (codeably.svg), field report, FAQ, examples/codeably, a codeably-skills evidence case, site key codeablyUrl; Agent Smith only as the former name -> .spec-first/specs/done/2026-12-02-c6ab-codeably-name-visible.yaml
 - 2026-11-30-5c1e: Repository links name codeably-ai/spec-first and codeably-ai/codeably, the workflow example names .codeably/, README and website say codeably; release 2.9.2 -> .spec-first/specs/done/2026-11-30-5c1e-repo-links-codeably.yaml
 - 2026-11-26-370d: Done index migration follows symlinks, migrates list-form state.done, reports skipped ids; workflow and deliver-spec say done.md; release 2.9.1 -> .spec-first/specs/done/2026-11-26-370d-done-index-migration-fixes.yaml

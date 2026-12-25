@@ -84,7 +84,7 @@ meta:
   purpose: "{one-line description}"
   workdir: "."                        # relative path; "." = repo root, "src/Server" = monorepo sub
 methodology:
-  version: "2.9.2"
+  version: "2.10.0"
 stack: {...}
 arch: {...}
 quality: {...}

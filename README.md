@@ -8,7 +8,7 @@
 ### Your coding agent writes the code. This makes it write down why, too.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Plugin version](https://img.shields.io/badge/plugin-2.9.2-blue.svg)
+![Plugin version](https://img.shields.io/badge/plugin-2.10.0-blue.svg)
 ![Works with](https://img.shields.io/badge/works_with-Claude_Code_·_any_agent-6f42c1.svg)
 [![Built with it](https://img.shields.io/badge/built_with_it-1%2C300%2B_specs-2c7a45.svg)](#built-with-it-codeably)
 
@@ -241,6 +241,7 @@ By hand, it's four steps:
 | `/spec-first:create-spec` | Writes a spec and commits it on `spec/{id}` in a new worktree |
 | `/spec-first:review-spec` | Runs the evidence check, then gets a fresh reviewer's verdict before any code is written |
 | `/spec-first:apply-spec` | Implements the active spec up to its done criteria |
+| `/spec-first:accept-spec` | Opt-in, being measured: a fresh agent judges every done criterion met, unmet or not applicable, and a script checks its evidence. Also judges an OpenSpec, Spec Kit or superpowers plan |
 | `/spec-first:deliver-spec` | Commits through the gate, reads the verdict, pushes and opens the pull request |
 | `/spec-first:deliver-series` | Takes a whole series of specs to one pull request: review, parallel builders, merged-tree verify, CI |
 | `/spec-first:log-decision` | Records a design decision in the spec's decision file |

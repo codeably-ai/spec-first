@@ -18,7 +18,7 @@ For v1.x → v2.0 this performs a one-shot structural migration: the flat `conte
 
 ## How It Works
 
-The plugin's templates carry an inline methodology version (currently `2.9.2`). The user's `context.yaml` has a `methodology.version` field set during bootstrap. When these differ, this skill helps merge the changes.
+The plugin's templates carry an inline methodology version (currently `2.10.0`). The user's `context.yaml` has a `methodology.version` field set during bootstrap. When these differ, this skill helps merge the changes.
 
 ## Steps
 
@@ -36,20 +36,21 @@ If they match, tell the user they're up to date. Done.
 
 | From    | To     | Path                                                          |
 |---------|--------|---------------------------------------------------------------|
-| 0.0.0   | 2.9.2  | v1-to-v2 (treat as v1.0.0), the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 1.x.x   | 2.9.2  | v1-to-v2, the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.0.x   | 2.9.2  | 2.1.0 additions (3c) + additive merge (3b), 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.1.x   | 2.9.2  | 3d-3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.2.x   | 2.9.2  | 3e, 3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.3.x   | 2.9.2  | 3f, 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.4.x   | 2.9.2  | 3g, 3h, 3i, then 3j, 3k, 3l |
-| 2.5.x   | 2.9.2  | 3h, 3i, then 3j, 3k, 3l |
-| 2.6.x   | 2.9.2  | 3i, then 3j, 3k, 3l                                                   |
-| 2.7.x   | 2.9.2  | 3j, then 3k, 3l                                                       |
-| 2.8.0   | 2.9.2  | 3k, then 3l                                                           |
-| 2.8.1   | 2.9.2  | 3l                                                                    |
-| 2.9.0   | 2.9.2  | additive/diff merge (no migration)                                    |
-| 2.9.1   | 2.9.2  | additive/diff merge (no migration)                                    |
+| 0.0.0   | 2.10.0 | v1-to-v2 (treat as v1.0.0), the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
+| 1.x.x   | 2.10.0 | v1-to-v2, the 2.1.0 additions, 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
+| 2.0.x   | 2.10.0 | 2.1.0 additions (3c) + additive merge (3b), 3d-3f, 3g, 3h, 3i, then 3j, 3k, 3l |
+| 2.1.x   | 2.10.0 | 3d-3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l |
+| 2.2.x   | 2.10.0 | 3e, 3f, additive merge (3b), 3g, 3h, 3i, then 3j, 3k, 3l |
+| 2.3.x   | 2.10.0 | 3f, 3g, 3h, 3i, then 3j, 3k, 3l |
+| 2.4.x   | 2.10.0 | 3g, 3h, 3i, then 3j, 3k, 3l |
+| 2.5.x   | 2.10.0 | 3h, 3i, then 3j, 3k, 3l |
+| 2.6.x   | 2.10.0 | 3i, then 3j, 3k, 3l                                                   |
+| 2.7.x   | 2.10.0 | 3j, then 3k, 3l                                                       |
+| 2.8.0   | 2.10.0 | 3k, then 3l                                                           |
+| 2.8.1   | 2.10.0 | 3l                                                                    |
+| 2.9.0   | 2.10.0 | additive/diff merge (no migration)                                    |
+| 2.9.1   | 2.10.0 | additive/diff merge (no migration)                                    |
+| 2.9.2   | 2.10.0 | additive/diff merge (no migration)                                    |
 | 2.9.x   | 2.y.y  | additive/diff merge (no migration)                                    |
 
 For v1 → v2 run step 3a (the structural migration), step 3c (the 2.1.0 additions), 3d, 3e, 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.0.x run 3c, 3b, 3d, 3e, 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.1.x run 3d, 3e, 3f, 3b, 3g, 3h, 3i, 3j, 3k and 3l. For 2.2.x run 3e, 3f, 3b, 3g, 3h, 3i, 3j, 3k and 3l. For 2.3.x run 3f, 3g, 3h, 3i, 3j, 3k and 3l. For 2.4.x run 3g, 3h, 3i, 3j, 3k and 3l. For 2.5.x run 3h, 3i, 3j, 3k and 3l. For 2.6.x run 3i, 3j, 3k and 3l. For 2.7.x run 3j, 3k and 3l. For 2.8.0 run 3k and 3l. For 2.8.1 run 3l. For later 2.x → 2.y skip to step 3b (additive merge). A path through 3g commits, runs the script, shows its report and commits before 3h; a path through 3l does the same for its script.
@@ -145,6 +146,7 @@ For each methodology file, compare the user's version with the plugin's template
 | `spec.schema.json` | Schema fields and validation rules |
 | `context.schema.json` | Schema fields (`verify`, `evidence_roots`) |
 | `AGENTS.md` (or `CLAUDE.md` before 2.8.0) / `prompt.md` | Workflow steps, read order, rules |
+| `runs/acceptance.yaml` | New in 2.10.0: the acceptance account accept-spec writes; offer to copy it into `.{project}/runs/` |
 
 Present a summary of what's new or changed per file. Be specific: "New field `meta.workdir` added to context.yaml", not "context.yaml was updated".
 

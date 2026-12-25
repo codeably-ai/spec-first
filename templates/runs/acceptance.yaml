@@ -1,0 +1,24 @@
+# The acceptance account of one spec (or of another method's plan), written by accept-spec.
+#
+# Spec-first:  .yourproject/runs/{id}-acceptance.yaml
+# Other plans: acceptance/{name}.yaml at the repository root
+#
+# The main thread writes plan and criteria_source; ONE fresh agent writes criteria[].
+# Check it with: python3 <spec-first>/skills/accept-spec/scripts/check-account.py <this file>
+
+# The plan that was built: the spec's path, or the other method's plan (a file or its directory).
+plan: ".yourproject/specs/done/{id}-{label}.yaml"
+
+# Where the criteria come from.
+#   A spec: its path; the script reads its done: list.
+#   Another method's plan: the list the user confirmed, each item verbatim as it stands in a plan file.
+criteria_source: ".yourproject/specs/done/{id}-{label}.yaml"
+# criteria_source:
+#   - "Scenario: User toggles dark mode"
+
+# One entry per criterion, in any order, each exactly once and verbatim.
+criteria:
+  - criterion: "verifiable completion criterion"
+    verdict: met                  # met | unmet | not_applicable
+    evidence: "src/feature.py:12-30; tests/test_feature.py:8"   # met: at least one path the script resolves
+    # reason: "why it is unmet or does not apply"               # required unless met

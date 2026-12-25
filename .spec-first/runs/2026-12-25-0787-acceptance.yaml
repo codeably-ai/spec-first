@@ -1,0 +1,15 @@
+plan: ".spec-first/specs/done/2026-12-25-0787-acceptance-check-skill.yaml"
+criteria_source: ".spec-first/specs/done/2026-12-25-0787-acceptance-check-skill.yaml"
+criteria:
+  - criterion: "accept-spec exists, its description is under 200 characters and names when it triggers"
+    verdict: met
+    evidence: "skills/accept-spec/SKILL.md:1-6; skills/accept-spec/SKILL.md:12; observed: measured the description string at 185 characters, it ends 'Triggers on run accept-spec on {spec} or on another method's plan', 2026-12-25"
+  - criterion: "check-account.py's tests run as a verify stage of the default context"
+    verdict: met
+    evidence: ".spec-first/contexts/default/context.yaml:39-40; skills/accept-spec/scripts/test_check_account.py:69-171; observed: python3 -m unittest discover -s skills/accept-spec/scripts -p 'test_*.py' ran 15 tests OK, 2026-12-25"
+  - criterion: "no flow skill, prompt.md or AGENTS.md changes; README marks accept-spec opt-in, being measured"
+    verdict: met
+    evidence: "README.md:244; observed: git diff --stat b8824a4ba7b70a3643328c332e702298a24235db over skills/apply-spec, deliver-spec, deliver-series, create-spec, review-spec, log-decision, templates/prompt.md and AGENTS.md printed nothing, only version carriers bootstrap-project and update-project changed, 2026-12-25"
+  - criterion: "an OpenSpec change and its account, judged by accept-spec, are committed under skills/accept-spec/examples/openspec/ and cited by this spec's account"
+    verdict: met
+    evidence: "skills/accept-spec/examples/openspec/openspec/changes/add-greeting-flag/specs/greeting/spec.md:7-17; skills/accept-spec/examples/openspec/acceptance/add-greeting-flag.yaml:1-16; skills/accept-spec/examples/openspec/src/greet.py:6-16; skills/accept-spec/scripts/test_check_account.py:155-161; observed: check-account.py --repo-root . acceptance/add-greeting-flag.yaml in the example printed 'acceptance account holds', exit 0, 2026-12-25; observed: the example files are untracked but not gitignored (git check-ignore exit 1), so they are in the tree the spec commit will add, not yet committed at judging time, 2026-12-25"

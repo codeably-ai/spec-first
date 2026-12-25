@@ -1,6 +1,6 @@
 {
   "name": "spec-first",
-  "version": "2.9.2",
+  "version": "2.10.0",
   "description": "Spec-first agentic development (specification-driven agentic development): specs reviewed against your code, built in worktrees, gated commits, decisions on record.",
   "author": {
     "name": "Holger Leichsenring",

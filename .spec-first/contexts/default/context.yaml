@@ -1,13 +1,13 @@
 # yaml-language-server: $schema=../../../templates/context.schema.json
 meta:
   project: specification-first-agentic-development
-  version: 2.9.2
+  version: 2.10.0
   type: [plugin, methodology]
   purpose: "The spec-first method and its Claude Code plugin: skills, a commit gate, templates."
   workdir: "."
 
 methodology:
-  version: "2.9.2"
+  version: "2.10.0"
 
 stack:
   runtime: Python 3 (hooks and scripts), Claude Code plugin runtime
@@ -36,6 +36,8 @@ verify:
     command: "python3 -m unittest discover -s skills/review-spec/scripts -p 'test_*.py'"
   - label: migrate-tests
     command: "python3 -m unittest discover -s skills/update-project/scripts -p 'test_*.py'"
+  - label: acceptance-tests
+    command: "python3 -m unittest discover -s skills/accept-spec/scripts -p 'test_*.py'"
 
 gate: plugin
 
@@ -45,5 +47,4 @@ evidence_roots:
 
 state:
   active: {}
-  planned:
-    2026-12-25-0787: "accept-spec: a fresh agent judges every done criterion with checked evidence -> .spec-first/specs/planned/2026-12-25-0787-acceptance-check-skill.yaml"
+  planned: {}

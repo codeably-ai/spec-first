@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../../../templates/spec.schema.json
 spec: 2026-12-25-0787
-goal: "A new accept-spec skill: after the build a fresh agent gives every done criterion met, unmet or not applicable with evidence a script checks, on a spec-first spec or on another method's plan."
+goal: "An opt-in accept-spec skill: after the build a fresh agent gives every done criterion met, unmet or not applicable with evidence a script checks, on a spec-first spec or on another method's plan."
 
 applies_to: "default"
 
@@ -31,14 +31,14 @@ assumptions:
     check: "open one current example of each before writing the foreign-plan section"
 
 scope:
-  in: "skills/accept-spec with an OpenSpec example, apply-spec step 9, deliver-spec, deliver-series, prompt.md and AGENTS.md, the workflow step list, a verify stage, the account template, README skills table, release 2.10.0"
-  out: "The compare page and website (a website-context spec); any gate change: the gate still runs verify stages only"
+  in: "skills/accept-spec with an OpenSpec example, run by hand; a verify stage, the account template, README skills table, release 2.10.0"
+  out: "Wiring into apply-spec, deliver-spec, deliver-series, prompt.md and AGENTS.md: a follow-up spec, only after a measurement shows the judge beats the builder's self-check (operator 2026-12-25); the website; any gate change"
 
 decisions:
   - key: "A fresh agent judges, not the builder: an agent that built the change reads its own intent into the code"
   - key: "Evidence passes check(); met also needs one resolving path, so an observation alone proves nothing a script can check"
   - key: "Foreign plans: outcomes listed verbatim, user-confirmed; no per-format parser"
-  - key: "Replaces apply-spec's self-check instead of running beside it: one place decides that a spec delivered"
+  - key: "Opt-in until measured: once wired it replaces apply-spec's self-check, never runs beside it"
   - key: "Unmet: one fix and a new judge; still unmet ships as a draft with Not delivered, done.md says partly delivered"
 
 steps:
@@ -48,14 +48,10 @@ steps:
     action: "Write skills/accept-spec/scripts/check-account.py: load check-evidence via importlib, Policy from context_roots refusing the plan's file (foreign: its directory), the account, decisions/{id}.yaml, planned/, active/; criteria match criteria_source once, verbatim, a foreign item verbatim in a plan file; met has a path checked against the repo or an existing root"
   - id: skill
     action: "Write skills/accept-spec/SKILL.md, main thread only: write plan and criteria_source to .{project}/runs/{id}-acceptance.yaml (foreign: acceptance/{name}.yaml); ONE fresh agent gets plan, criteria, merge-base and brief and writes criteria[]; nobody edits a verdict; script until 0, exit 2/3 = did not run, never a pass"
-  - id: wire
-    action: "apply-spec step 9 runs accept-spec, a subagent hands back; a deliver-series builder stops after each spec uncommitted, the main thread judges it and resumes the builder (SendMessage), which commits code and account and goes on; Done/Not delivered in both PR bodies, --draft on unmet, step 12 never merges one"
-  - id: agents
-    action: "Workflow skill, prompt.md, AGENTS.md: step 11 then runs accept-spec, by hand a fresh session with the brief; no renumbering"
   - id: release
     action: "Add the check-account verify stage; 2.10.0 in every carrier named above, the website context included; update-project row as additive merge; README lists accept-spec"
 
-upgrade_impact: "No setting, no migration. A PR may open as a draft and a series is not merged while a criterion stays unmet; each spec commit carries its acceptance file."
+upgrade_impact: "nothing: an opt-in skill and a template; no flow, setting or default changes"
 
 proven_live: "unittest proves the script on good and broken accounts; only a live run shows a fresh agent catching an unmet criterion the builder called met, and the OpenSpec example judged end to end"
 
@@ -71,6 +67,5 @@ tests:
 done:
   - "accept-spec exists, its description is under 200 characters and names when it triggers"
   - "check-account.py's tests run as a verify stage of the default context"
-  - "apply-spec no longer has the builder confirm its own criteria"
-  - "deliver-spec and deliver-series open a draft PR with Not delivered when a verdict stays unmet"
+  - "no flow skill, prompt.md or AGENTS.md changes; README marks accept-spec opt-in, being measured"
   - "an OpenSpec change and its account, judged by accept-spec, are committed under skills/accept-spec/examples/openspec/ and cited by this spec's account"
